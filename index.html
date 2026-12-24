@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -15,6 +15,55 @@
   --brand:#6245eb;
   --brand2:#c44cce;
   --accent:#ff9a51;
+  --bg:#fff7fc;
+  --bg-glow-1:#ffe2a8;
+  --bg-glow-2:#f8b6e7;
+  --bg-glow-3:#b9f6f0;
+  --panel-bg:linear-gradient(180deg,#fff,#fffafd);
+  --panel-border:#e9ddff;
+  --panel-shadow:0 12px 0 #bda5f32c,0 19px 33px #593c9830;
+  --pill-bg:#fff;
+  --pill-color:#6954bd;
+  --input-bg:#fbfaff;
+  --input-border:#e5dff6;
+  --cat-bg:linear-gradient(110deg,#f7f2ff,#fff8f4);
+  --cat-border:#eee5ff;
+  --soft-bg:#f4efff;
+  --soft-2:#f8f4ff;
+  --word-bg:linear-gradient(135deg,#f3eaff,#fff1f6);
+  --word-border:#ad8bf3;
+  --word-color:#5636bd;
+  --alt-btn-bg:#eee8ff;
+  --alt-btn-color:#5b3cc4;
+  --footer-color:#a19aae;
+}
+[data-theme="dark"]{
+  --ink:#f4f1ff;
+  --muted:#b4abcf;
+  --brand:#7c5cff;
+  --brand2:#e158c8;
+  --accent:#ffb454;
+  --bg:#0d0b1a;
+  --bg-glow-1:#331c6b;
+  --bg-glow-2:#661d5c;
+  --bg-glow-3:#124b5c;
+  --panel-bg:linear-gradient(180deg,#191530,#141026);
+  --panel-border:#2f2759;
+  --panel-shadow:0 12px 0 #07051299,0 20px 38px #05030ec9;
+  --pill-bg:#1c1736;
+  --pill-color:#d8ccff;
+  --input-bg:#120f24;
+  --input-border:#2d2654;
+  --cat-bg:linear-gradient(110deg,#1e183a,#241935);
+  --cat-border:#32285e;
+  --soft-bg:#211b40;
+  --soft-2:#1b1635;
+  --word-bg:linear-gradient(135deg,#241b4a,#33193d);
+  --word-border:#9b7bff;
+  --word-color:#f6efff;
+  --alt-btn-bg:#292152;
+  --alt-btn-color:#dfd4ff;
+  --footer-color:#7d749c;
 }
 *{box-sizing:border-box}
 html,body{max-width:100%;overflow-x:clip}
@@ -24,10 +73,11 @@ body{
   min-height:100dvh;
   color:var(--ink);
   background:
-    radial-gradient(circle at 10% 5%,#ffe2a8,transparent 29%),
-    radial-gradient(circle at 90% 14%,#f8b6e7,transparent 35%),
-    radial-gradient(circle at 12% 70%,#b9f6f0,transparent 36%),
-    #fff7fc;
+    radial-gradient(circle at 10% 5%,var(--bg-glow-1),transparent 30%),
+    radial-gradient(circle at 90% 14%,var(--bg-glow-2),transparent 36%),
+    radial-gradient(circle at 12% 70%,var(--bg-glow-3),transparent 38%),
+    var(--bg);
+  transition:background .25s ease,color .25s ease;
 }
 button,input,select{font:inherit;line-height:1.65}
 button{cursor:pointer;border:0;touch-action:manipulation}
@@ -37,35 +87,44 @@ h1{font-size:clamp(26px,7vw,34px);margin:5px 0}
 h2{font-size:clamp(19px,5vw,23px);margin:6px 0 12px}
 h3{margin:0 0 12px}
 p{color:var(--muted);line-height:1.9}
-.shell{max-width:620px;margin:auto;padding:16px 16px calc(76px + env(safe-area-inset-bottom))}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 18px}
+.shell{max-width:660px;margin:auto;padding:16px 16px calc(84px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 16px;flex-wrap:wrap}
+.top-actions{display:flex;gap:8px;align-items:center}
 .brand{
-  font-size:clamp(20px,5.5vw,24px);
-  background:linear-gradient(115deg,#4e23b6,#a13db8);
+  font-size:clamp(20px,5.5vw,25px);
+  background:linear-gradient(115deg,#4e23b6,#c44cce,#ff9a51);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+[data-theme="dark"] .brand{
+  background:linear-gradient(115deg,#a78bfa,#f472b6,#fbbf24);
   background-clip:text;-webkit-background-clip:text;color:transparent;
 }
 .pill{
-  border-radius:30px;background:#fff;padding:10px 14px;min-height:42px;color:#6954bd;
-  font-size:12px;font-weight:800;box-shadow:0 5px 20px #4132a014;white-space:nowrap;
+  border-radius:30px;background:var(--pill-bg);padding:9px 14px;min-height:42px;color:var(--pill-color);
+  font-size:12px;font-weight:800;box-shadow:0 5px 20px #4132a01a;white-space:nowrap;border:1px solid var(--panel-border);
 }
 .hero{
-  text-align:center;border-radius:28px;padding:24px 16px;margin:12px 0 20px;
-  border:2px solid #ffffffad;
-  background:linear-gradient(130deg,var(--brand),var(--brand2) 53%,var(--accent));
-  box-shadow:0 14px 0 #ae52bd25,0 25px 50px #a754a745;
+  position:relative;overflow:hidden;text-align:center;border-radius:28px;padding:26px 18px;margin:12px 0 20px;
+  border:2px solid #ffffff70;
+  background:linear-gradient(130deg,var(--brand),var(--brand2) 55%,var(--accent));
+  box-shadow:0 14px 0 #ae52bd25,0 25px 50px #a754a740;
   color:#fff;
 }
-.hero h1,.hero h2,.hero p{color:#fff}
-.hero .logo{font-size:clamp(58px,16vw,78px);filter:drop-shadow(0 10px 10px #2d0b6a55)}
+.hero::after{
+  content:'';position:absolute;inset:-40% -20%;pointer-events:none;
+  background:radial-gradient(circle at 20% 20%,#ffffff33,transparent 42%);
+}
+.hero h1,.hero h2,.hero p{color:#fff;position:relative;z-index:1}
+.hero .logo{position:relative;z-index:1;font-size:clamp(58px,16vw,78px);filter:drop-shadow(0 10px 10px #2d0b6a55)}
 .panel{
-  background:linear-gradient(180deg,#fff,#fffafd);
-  border:2px solid #e9ddff;border-radius:24px;padding:18px;margin:12px 0;
-  box-shadow:0 12px 0 #bda5f32c,0 19px 33px #593c9830;
+  background:var(--panel-bg);
+  border:2px solid var(--panel-border);border-radius:24px;padding:18px;margin:12px 0;
+  box-shadow:var(--panel-shadow);
 }
 .option{
   display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
   text-align:right;border-radius:22px;padding:18px 16px;margin:12px 0;color:#fff;
-  border:2px solid #ffffffbf;
+  border:2px solid #ffffff75;
   box-shadow:0 8px 0 #6a3ba848,0 15px 28px #6137a438;
   transition:transform .14s,filter .14s;
 }
@@ -79,9 +138,9 @@ p{color:var(--muted);line-height:1.9}
 .dark{background:linear-gradient(120deg,#343060,#6256a2)}
 .btn{
   background:#7356e8;color:#fff;border-radius:16px;padding:13px 16px;min-height:46px;
-  box-shadow:0 6px 13px #6849e724;transition:transform .14s;
+  box-shadow:0 6px 13px #6849e728;transition:transform .14s;font-weight:800;
 }
-.btn.alt{background:#eee8ff;color:#5b3cc4;box-shadow:none}
+.btn.alt{background:var(--alt-btn-bg);color:var(--alt-btn-color);box-shadow:none}
 .btn.red{background:linear-gradient(120deg,#ff6076,#ef476f)}
 .btn.green{background:linear-gradient(120deg,#0bbf8b,#1cb99d)}
 .btn.orange{background:linear-gradient(120deg,#ff9b42,#ff6e7d)}
@@ -93,57 +152,119 @@ p{color:var(--muted);line-height:1.9}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .field{display:grid;gap:7px;margin:12px 0}
-.field label{font-size:13px;color:#615b78;font-weight:700}
+.field label{font-size:13px;color:var(--muted);font-weight:700}
 input:not([type=checkbox]),select{
-  width:100%;min-height:46px;border:1px solid #e5dff6;background:#fbfaff;border-radius:12px;
-  padding:11px 13px;color:#29264c;outline-color:#8565e7;
+  width:100%;min-height:46px;border:1px solid var(--input-border);background:var(--input-bg);border-radius:12px;
+  padding:11px 13px;color:var(--ink);outline-color:#8565e7;
 }
 input[type=checkbox]{width:22px;height:22px;flex-shrink:0;accent-color:#7457e7}
-.toggle{display:flex;align-items:center;gap:12px;padding:14px;background:#f4f0ff;border-radius:15px}
-.tag{background:linear-gradient(120deg,#eee7ff,#ffe6f1);color:#6842bb;font-weight:800;border-radius:20px;padding:7px 11px;font-size:12px;display:inline-block}
-.muted{color:#817b94;font-size:13px}
-.tiny{font-size:11px;color:#8d86a1}
-.category{
-  background:linear-gradient(110deg,#f7f2ff,#fff8f4);
-  border:1px solid #eee5ff;border-radius:17px;padding:12px;
-  display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:8px 0;
+.toggle{display:flex;align-items:center;gap:12px;padding:14px;background:var(--soft-bg);border-radius:15px}
+.tag{background:var(--soft-bg);color:var(--alt-btn-color);font-weight:800;border-radius:20px;padding:7px 12px;font-size:12px;display:inline-block;border:1px solid var(--panel-border)}
+.muted{color:var(--muted);font-size:13px}
+.tiny{font-size:11px;color:var(--muted)}
+
+/* نوار پیشرفت و امتیاز زنده */
+.progress-wrap{height:8px;background:var(--soft-bg);border-radius:999px;overflow:hidden;margin:8px 0 14px;border:1px solid var(--panel-border)}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2),var(--accent));transition:width .3s ease}
+.live-scores{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.live-scores::-webkit-scrollbar{display:none}
+.live-chip{flex:0 0 auto;background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;display:flex;gap:6px;align-items:center}
+.live-chip.active{border-color:#ff9a51;box-shadow:0 0 0 2px #ff9a5138}
+
+/* گرید هوشمند دسته‌بندی‌ها */
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(min-width:560px){.cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.category-card{
+  background:var(--cat-bg);border:1px solid var(--cat-border);border-radius:18px;padding:12px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
 }
-.category strong{font-size:13px}
-.category button{background:#7659e8;color:#fff;border-radius:10px;padding:10px 12px;min-height:42px;font-weight:900;min-width:46px;box-shadow:0 4px 10px #6849e722}
-.category button.hard{background:#ff9852}
-.category button:disabled{background:#ddd7ed;box-shadow:none}
-.timer{font-size:clamp(46px,14vw,66px);font-weight:900;color:#7548e5;text-shadow:0 3px 0 #e6d7ff;text-align:center;font-variant-numeric:tabular-nums;margin:14px 0}
-.timer.warning{color:#ef4c70}
+.category-card .cat-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;line-height:1.45}
+.category-card .cat-icon{font-size:20px;flex-shrink:0}
+.category-card .cat-btns{display:flex;gap:6px}
+.category-card button{flex:1;background:#7659e8;color:#fff;border-radius:11px;padding:8px 6px;min-height:38px;font-weight:900;font-size:12px}
+.category-card button.hard{background:#ff9852}
+.category-card button:disabled{background:#94a3b844;color:var(--muted)}
+
+/* کارت چرخشی مخفی (3D Flip) */
+.flip-stage{perspective:1100px;margin:12px 0}
+.flip-card{
+  position:relative;min-height:152px;border-radius:24px;
+  background:var(--word-bg);border:2px dashed var(--word-border);
+  display:grid;place-items:center;padding:24px 14px;text-align:center;
+  font-size:clamp(22px,6vw,34px);font-weight:900;color:var(--word-color);
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .25s;
+  transform-style:preserve-3d;
+}
+.flip-card.revealed{
+  border-style:solid;
+  box-shadow:0 12px 28px #7650f533;
+  animation:popIn .32s ease;
+}
+@keyframes popIn{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:scale(1)}}
+
+/* تایمر حلقه‌ای SVG */
+.ring-wrap{position:relative;width:142px;height:142px;margin:14px auto;display:grid;place-items:center}
+.ring-wrap svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--panel-border);stroke-width:10}
+.ring-fg{fill:none;stroke:#7548e5;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .25s ease}
+.ring-wrap.warning .ring-fg{stroke:#ef4c70}
+.ring-wrap.warning{animation:pulseTimer .75s ease-in-out infinite}
+@keyframes pulseTimer{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.timer-num{position:relative;font-size:38px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ring-wrap.warning .timer-num{color:#ef4c70}
+
 .word{
-  background:linear-gradient(135deg,#f3eaff,#fff1f6);
-  border:2px dashed #ad8bf3;color:#5636bd;border-radius:22px;
-  text-align:center;padding:28px 12px;font-size:clamp(22px,6vw,34px);
-  font-weight:900;min-height:122px;display:grid;place-items:center;
+  background:var(--word-bg);border:2px dashed var(--word-border);color:var(--word-color);border-radius:22px;
+  text-align:center;padding:26px 12px;font-size:clamp(22px,6vw,34px);
+  font-weight:900;min-height:118px;display:grid;place-items:center;
   overflow-wrap:anywhere;box-shadow:inset 0 4px 16px #bfa6f51b;
 }
-.score{background:linear-gradient(110deg,#f3eaff,#fff2e9);border-radius:14px;padding:12px;margin:7px 0;display:flex;justify-content:space-between;gap:8px}
-.score b{color:#6648ca}
-.stat{background:#f4efff;padding:12px 6px;border-radius:15px;text-align:center}
-.stat b{display:block;font-size:clamp(18px,5vw,22px);color:#5c42bd}
-.stat small{font-size:11px;color:#746b8b}
+.score{background:var(--cat-bg);border:1px solid var(--cat-border);border-radius:15px;padding:12px 14px;margin:7px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.score b{color:#7c5cff}
+.stat{background:var(--soft-bg);padding:12px 6px;border-radius:15px;text-align:center;border:1px solid var(--panel-border)}
+.stat b{display:block;font-size:clamp(18px,5vw,22px);color:#7c5cff}
+.stat small{font-size:11px;color:var(--muted)}
 .notice{padding:12px;background:#fff6e8;color:#9a6424;border-radius:13px;font-size:13px;line-height:1.9;margin:10px 0}
+[data-theme="dark"] .notice{background:#332411;color:#ffd08a}
 .referee-box{margin-top:16px;padding:14px;border-radius:18px;background:linear-gradient(120deg,#fff3cf,#fff9e9);border:1px solid #f6d482;text-align:right}
+[data-theme="dark"] .referee-box{background:linear-gradient(120deg,#33270d,#241c0b);border-color:#7c5d18}
 .referee-box .tiny{line-height:1.9;color:#8d6925}
+[data-theme="dark"] .referee-box .tiny{color:#f2d184}
 .warning-counter{background:#ffe2a2;padding:6px 12px;border-radius:20px;font-weight:900;color:#82520e}
-.rules-panel summary{cursor:pointer;font-weight:900;color:#6541b7;padding:7px 0}
+.rules-panel summary{cursor:pointer;font-weight:900;color:var(--alt-btn-color);padding:7px 0}
 .rules-panel .field label{font-size:11px}
-.record-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:#f8f4ff;margin:7px 0;font-size:13px}
-.record-row b{color:#5e39c6}
-.party-card-wrap{margin:20px 0 26px;padding:12px;border-radius:28px;background:linear-gradient(140deg,#fff9fd,#f1eaff);border:2px solid #e4d5ff;box-shadow:0 15px 35px #6c42a42b}
+.record-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border-radius:14px;background:var(--soft-2);border:1px solid var(--panel-border);margin:7px 0;font-size:13px}
+.record-row b{color:#7c5cff}
+
+/* تحلیل و گزارش خلاصه مسابقه */
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(min-width:520px){.analytics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--soft-2);border:1px solid var(--panel-border);border-radius:16px;padding:12px 8px;text-align:center}
+.kpi b{display:block;font-size:20px;color:#7c5cff}
+.kpi span{font-size:11px;color:var(--muted)}
+
+/* کارت‌های بازی دورهمی (Trading / Party Card Deck) */
+.party-card-wrap{margin:20px 0 28px;padding:12px;border-radius:30px;background:var(--panel-bg);border:2px solid var(--panel-border);box-shadow:var(--panel-shadow)}
 .party-card{
   position:relative;isolation:isolate;overflow:hidden;text-align:center;color:#fff;
-  border:3px solid #ffda7c;border-radius:25px;padding:0 14px 20px;
-  background:radial-gradient(circle at 90% 3%,#ffb76c,transparent 34%),radial-gradient(circle at 7% 55%,#d046c7,transparent 50%),linear-gradient(145deg,#32167c,#7030b5 52%,#e25bb5);
-  box-shadow:inset 0 0 0 5px #ffffff1b,0 10px 22px #44207552;
+  border:3px solid #ffda7c;border-radius:26px;padding:0 15px 22px;
+  background:
+    radial-gradient(circle at 90% 3%,#ffb76c,transparent 36%),
+    radial-gradient(circle at 7% 55%,#d046c7,transparent 52%),
+    linear-gradient(145deg,#2b1170,#6d2db5 52%,#e25bb5);
+  box-shadow:inset 0 0 0 5px #ffffff1e,0 12px 26px #2d0f6666;
 }
-.party-card:before{content:'✦    ✨    ✦    ✨    ✦';display:block;font-size:clamp(14px,4vw,22px);letter-spacing:4px;color:#ffe69c;opacity:.85;margin-top:8px}
+.party-card::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background:linear-gradient(115deg,transparent 25%,#fff 48%,transparent 70%);
+  transform:translateX(-100%);transition:transform .7s ease;
+}
+.party-card-wrap:hover .party-card::after{transform:translateX(100%)}
+.party-card:before{content:'✦    ✨    ✦    ✨    ✦';display:block;font-size:clamp(14px,4vw,21px);letter-spacing:4px;color:#ffe69c;opacity:.88;margin-top:8px}
+.card-top-meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#ffeec2;padding:0 4px 6px}
+.rank-chip{background:#00000044;border:1px solid #ffda7c88;padding:3px 10px;border-radius:999px}
 .party-avatar{
-  width:clamp(104px,28vw,128px);height:clamp(104px,28vw,128px);position:relative;margin:4px auto 6px;border-radius:50%;
+  width:clamp(108px,28vw,132px);height:clamp(108px,28vw,132px);position:relative;margin:4px auto 6px;border-radius:50%;
   border:5px solid #ffe58c;outline:5px solid #a974ee;
   background:linear-gradient(135deg,#a85be7,#fa95a4);
   box-shadow:0 12px 0 #35156e,0 18px 25px #150b55a3;
@@ -152,46 +273,66 @@ input[type=checkbox]{width:22px;height:22px;flex-shrink:0;accent-color:#7457e7}
 .party-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .party-avatar .fallback{font-size:clamp(46px,13vw,66px);line-height:1}
 .party-crown{position:absolute;z-index:2;left:50%;top:-34px;transform:translateX(-50%) rotate(7deg);font-size:42px;filter:drop-shadow(0 4px 2px #6a2d2a)}
-.party-card h3{font-size:clamp(22px,6vw,27px);color:#fff;margin:12px 0 2px;text-shadow:0 3px 0 #301058}
+.party-card h3{font-size:clamp(22px,6vw,28px);color:#fff;margin:12px 0 2px;text-shadow:0 3px 0 #301058}
 .party-title{
   display:inline-block;background:linear-gradient(90deg,#ffd369,#fff0a8,#ffb840);
-  border:2px solid #fff1b2;color:#572166;border-radius:999px;padding:7px 15px;
+  border:2px solid #fff1b2;color:#572166;border-radius:999px;padding:7px 16px;
   font-size:clamp(13px,3.8vw,15px);font-weight:900;box-shadow:0 6px 0 #9a4d63;margin:6px 0 10px;max-width:100%;line-height:1.7;
 }
 .party-sub{display:block;font-size:12px;color:#ffeec2;font-weight:800;margin-bottom:12px}
 .party-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.party-stat{padding:10px 4px;border-radius:16px;background:#ffffff23;border:1px solid #ffffff3d;box-shadow:inset 0 1px #ffffff33}
+.party-stat{padding:10px 4px;border-radius:16px;background:#ffffff24;border:1px solid #ffffff42}
 .party-stat b{display:block;font-size:clamp(16px,4.5vw,22px);color:#fff}
 .party-stat small{font-size:10px;color:#fff8ff;font-weight:800;display:block;line-height:1.8}
+.meter-box{margin-top:12px;background:#00000033;border:1px solid #ffffff33;border-radius:14px;padding:10px 12px;text-align:right}
+.meter-label{display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#ffeec2;margin-bottom:5px}
+.meter-track{height:8px;background:#ffffff24;border-radius:999px;overflow:hidden}
+.meter-fill{height:100%;background:linear-gradient(90deg,#34d399,#fde047);border-radius:999px}
 .party-quote{
-  margin:14px 0 2px;padding:12px 11px;
+  margin:14px 0 2px;padding:12px 12px;
   background:linear-gradient(135deg,#fff6db,#ffe1f3);color:#56245b;
   border-radius:15px;border:2px solid #ffdf83;line-height:2;font-size:12px;font-weight:800;
   box-shadow:0 5px 0 #822f9966;
 }
 .party-card-actions{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;padding:14px 0 0}
-.party-card-actions button{border:0;border-radius:999px;padding:10px 14px;min-height:42px;background:#eee4ff;color:#5d37ab;font-weight:900;flex:1 1 110px}
+.party-card-actions button{border:0;border-radius:999px;padding:10px 14px;min-height:42px;background:var(--alt-btn-bg);color:var(--alt-btn-color);font-weight:900;flex:1 1 110px}
 .party-card-actions button:nth-child(2){background:#7049ec;color:#fff}
 .party-card-actions button:nth-child(3){background:#0ebf9c;color:#fff}
-.footer{text-align:center;color:#a19aae;font-size:11px;margin-top:24px}
-canvas{max-width:100%}
+
+/* Toast اعلان شیک */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120%);
+  z-index:90;background:#1e183a;color:#fff;border:1px solid #a78bfa88;
+  padding:11px 18px;border-radius:999px;font-size:13px;font-weight:800;
+  box-shadow:0 12px 30px #00000055;transition:transform .25s ease;max-width:92vw;text-align:center;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Confetti Canvas */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+
+.footer{text-align:center;color:var(--footer-color);font-size:11px;margin-top:24px}
+canvas:not(#confetti){max-width:100%}
 @media(max-width:520px){
   .grid2{grid-template-columns:1fr}
 }
 @media(max-width:390px){
-  .shell{padding:12px 12px calc(70px + env(safe-area-inset-bottom))}
-  .category strong{font-size:11.5px}
-  .category button{min-width:42px;padding:9px}
+  .shell{padding:12px 12px calc(74px + env(safe-area-inset-bottom))}
   .party-card{padding-left:9px;padding-right:9px}
 }
-@media(prefers-reduced-motion:reduce){.btn,.option{transition:none}}
+@media(prefers-reduced-motion:reduce){.btn,.option,.ring-wrap.warning,.party-card::after{transition:none;animation:none}}
 </style>
 </head>
 <body>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="shell">
   <div class="top">
     <div class="brand">🎭 پانتومیم</div>
-    <button class="pill" id="homeBtn">⌂ صفحه اصلی</button>
+    <div class="top-actions">
+      <button class="pill" id="themeBtn" type="button" title="تغییر تم">🌙 شب</button>
+      <button class="pill" id="homeBtn" type="button">⌂ صفحه اصلی</button>
+    </div>
   </div>
   <main id="app"></main>
   <div class="footer">بازی دورهمی • نسخه آماده GitHub • ذخیره محلی و آفلاین</div>
@@ -289,15 +430,72 @@ let game=read('pant_game',null);
 let page=game?'resume':'home';
 let setup={mode:'individual',count:4,rounds:8,level:'متوسط',speed:true,names:[],rules:null};
 let tick=null;
+let lastBeepSec=null;
 
 const el=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(36).slice(2);
 
+/* Toast و افکت صوتی/لمسی و Confetti */
+let toastTimer=null;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+}
+function beep(freq=660,duration=.09,type='sine'){
+  try{
+    const Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return;
+    const ctx=new Ctx(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.value=freq;
+    g.gain.setValueAtTime(.06,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+duration);
+    o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration);
+    setTimeout(()=>ctx.close().catch(()=>{}),250);
+  }catch{}
+}
+function launchConfetti(count=65){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.getElementById('confetti'),ctx=cv.getContext('2d');
+  cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#ffd166','#ef476f','#06d6a0','#7c5cff','#38bdf8','#fff'];
+  const parts=Array.from({length:count},()=>({
+    x:Math.random()*cv.width,y:-20-Math.random()*120,
+    r:5+Math.random()*6,vx:(Math.random()-.5)*4,vy:2.5+Math.random()*4.5,
+    rot:Math.random()*6.28,vr:(Math.random()-.5)*.2,col:cols[Math.floor(Math.random()*cols.length)]
+  }));
+  let frames=0;
+  function step(){
+    frames++;ctx.clearRect(0,0,cv.width,cv.height);
+    for(const p of parts){
+      p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+      ctx.fillStyle=p.col;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*.65);ctx.restore();
+    }
+    if(frames<95)requestAnimationFrame(step);
+    else ctx.clearRect(0,0,cv.width,cv.height);
+  }
+  requestAnimationFrame(step);
+}
+
+/* تم شب/روشن */
+function initTheme(){
+  const saved=localStorage.getItem('pant_theme')||'light';
+  applyTheme(saved);
+}
+function applyTheme(t){
+  document.documentElement.dataset.theme=t;
+  localStorage.setItem('pant_theme',t);
+  const b=document.getElementById('themeBtn');
+  if(b)b.textContent=t==='dark'?'☀️ روز':'🌙 شب';
+}
+
 const V4_KEY='pant_v4_state', V4_CONFIG='pant_v4_cloud';
 let v4=read(V4_KEY,{club:'باشگاه دورهمی',profiles:[],matches:[],updatedAt:0});
 let cloud=read(V4_CONFIG,{url:'',key:'',email:'',token:'',userId:''});
-let dbPromise=null,writeChain=Promise.resolve(),syncBusy=false;
+let dbPromise=null,writeChain=Promise.resolve();
 
 function openDB(){
   if(!('indexedDB' in window))return Promise.resolve(null);
@@ -385,13 +583,13 @@ function saveRules(){
   });
   let all=read('pant_rules_v5',{});all[mode]=r;
   localStorage.setItem('pant_rules_v5',JSON.stringify(all));
-  setup.rules=r;alert('قوانین ذخیره شدند؛ این مسابقه با همین تنظیمات شروع می‌شود.');render();
+  setup.rules=r;showToast('قوانین ذخیره شدند');render();
 }
 function resetRules(){
   if(!confirm('قوانین این حالت به پیش‌فرض بازگردند؟'))return;
   let all=read('pant_rules_v5',{});delete all[setup.mode];
   localStorage.setItem('pant_rules_v5',JSON.stringify(all));
-  setup.rules=rulesFor(setup.mode);render();
+  setup.rules=rulesFor(setup.mode);showToast('قوانین به پیش‌فرض برگشتند');render();
 }
 function rulesMarkup(){
   let mode=setup.mode,r=rulesFor(mode);
@@ -401,8 +599,18 @@ function rulesMarkup(){
   return `<details class="panel rules-panel"><summary>⚙️ تنظیم زمان‌ها و امتیازها (اختیاری)</summary><p class="muted">مقادیر مخصوص همین حالت بازی هستند و برای مسابقات بعدی حفظ می‌شوند.</p><div class="grid2">${defs.map(([k,l,min,max])=>`<div class="field"><label>${l}</label><input type="number" data-rule="${k}" min="${min}" max="${max}" value="${r[k]}"></div>`).join('')}</div><div class="grid2">${btn('💾 ذخیره قوانین','saveRules()','green')}${btn('↩ پیش‌فرض','resetRules()','alt')}</div></details>`;
 }
 
+function liveHudHTML(){
+  if(!game||!['select','reveal','play','guesser','between'].includes(page))return '';
+  const pct=Math.min(100,Math.round((game.round/Math.max(1,game.rounds))*100));
+  const chips=game.players.map(p=>`<div class="live-chip ${p.id===game.actor?'active':''}"><span>${esc(p.name)}</span><b>${p.score}</b></div>`).join('');
+  return `<div class="live-scores">${chips}</div><div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>`;
+}
+
 function render(){
-  clearInterval(tick);tick=null;
+  clearInterval(tick);tick=null;lastBeepSec=null;
+  document.getElementById('themeBtn').onclick=()=>{
+    applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+  };
   document.getElementById('homeBtn').onclick=()=>{
     if(game&&page!=='home'&&page!=='results'&&!confirm('به صفحه اصلی برویم؟ مسابقه ذخیره می‌ماند.'))return;
     page='home';render();
@@ -481,7 +689,7 @@ function namesPage(){
 }
 function createGame(){
   const names=[...document.querySelectorAll('.playerName')].map((e,i)=>e.value.trim()||`${setup.mode==='team'?'تیم':'بازیکن'} ${i+1}`);
-  if(new Set(names).size!==names.length)return alert('نام‌ها باید متفاوت باشند.');
+  if(new Set(names).size!==names.length)return showToast('نام‌ها باید متفاوت باشند.');
   setup.names=names;
   if(game&&!confirm('مسابقه قبلی با مسابقه جدید جایگزین شود؟'))return;
   game={
@@ -510,16 +718,20 @@ function selectPage(){
   const catMarkup=CATS.map((cat,i)=>{
     let med=game.mode==='individual'?p.usedCats.includes(cat):p.teamChoices.includes(cat+'|متوسط');
     let hard=game.mode==='individual'?med:p.teamChoices.includes(cat+'|سخت');
-    return `<div class="category"><span>${ICONS[i]} <strong>${esc(cat)}</strong></span><span class="row">${
-      game.mode==='individual'
-        ?`<button ${med?'disabled':''} onclick="choose(${i},'${game.level}')">انتخاب</button>`
-        :`<button ${med?'disabled':''} onclick="choose(${i},'متوسط')">${r.mediumPoints}</button><button class="hard" ${hard?'disabled':''} onclick="choose(${i},'سخت')">${r.hardPoints}</button>`
-    }</span></div>`;
+    return `<div class="category-card">
+      <div class="cat-head"><span class="cat-icon">${ICONS[i]}</span><span>${esc(cat)}</span></div>
+      <div class="cat-btns">${
+        game.mode==='individual'
+          ?`<button ${med?'disabled':''} onclick="choose(${i},'${game.level}')">انتخاب</button>`
+          :`<button ${med?'disabled':''} onclick="choose(${i},'متوسط')">${r.mediumPoints}</button><button class="hard" ${hard?'disabled':''} onclick="choose(${i},'سخت')">${r.hardPoints}</button>`
+      }</div>
+    </div>`;
   }).join('');
-  el.innerHTML=`<div class="row"><span class="tag">نوبت ${game.round+1} از ${game.rounds}</span><span class="tag">${game.mode==='individual'?'تلاش '+game.attempt:'گروهی'}</span></div>
+  el.innerHTML=`${liveHudHTML()}
+    <div class="row"><span class="tag">نوبت ${game.round+1} از ${game.rounds}</span><span class="tag">${game.mode==='individual'?'تلاش '+game.attempt:'گروهی'}</span></div>
     ${header('نوبت '+esc(p.name)+' 🎭',game.mode==='individual'?'یک دسته انتخاب کن؛ سطح: '+game.level:'از هر دسته یک بار متوسط و یک بار سخت برای هر تیم')}
-    <div class="panel"><h3>دسته‌بندی‌ها</h3>${catMarkup}<p class="tiny">انتخاب‌های غیرفعال قبلاً برای همین ${game.mode==='individual'?'بازیکن':'تیم'} استفاده شده‌اند.</p></div>
-    ${btn('📊 امتیازها','showScores()','alt full')}<br><br>${btn('پایان زودهنگام','finish()','alt full')}`;
+    <div class="panel"><h3>دسته‌بندی‌ها</h3><div class="cat-grid">${catMarkup}</div><p class="tiny" style="margin-top:10px">انتخاب‌های غیرفعال قبلاً برای همین ${game.mode==='individual'?'بازیکن':'تیم'} استفاده شده‌اند.</p></div>
+    <div class="grid2">${btn('📊 امتیازها','showScores()','alt')}${btn('پایان زودهنگام','finish()','alt')}</div>`;
 }
 function choose(i,level){
   const p=current(),cat=CATS[i];
@@ -527,7 +739,7 @@ function choose(i,level){
   else{if(p.teamChoices.includes(cat+'|'+level))return;p.teamChoices.push(cat+'|'+level)}
   let options=allWords().filter(w=>canonicalCat(w.cat)===cat&&w.level===level&&!game.used.includes(w.word));
   if(!options.length){
-    alert('کلمات این دسته و سطح تمام شده‌اند؛ دسته دیگری انتخاب کنید.');
+    showToast('کلمات این دسته و سطح تمام شده‌اند.');
     if(game.mode==='individual')p.usedCats=p.usedCats.filter(x=>x!==cat);
     else p.teamChoices=p.teamChoices.filter(x=>x!==cat+'|'+level);
     return;
@@ -541,11 +753,19 @@ function choose(i,level){
 }
 function revealPage(){
   const p=current(),w=game.selected;
-  el.innerHTML=`<div class="row"><span class="tag">${esc(p.name)}</span><span class="tag">${esc(w.level)} • ${esc(w.cat)}</span></div>
-    <div class="panel" style="margin-top:20px;text-align:center"><h2>🤫 فقط اجراکننده ببیند!</h2><p>گوشی را طوری بگیر که بقیه کلمه را نبینند.</p>
-    <div class="word" id="secret">🔒 کلمه مخفی است</div><br>
-    ${btn('👁 نمایش کلمه','document.getElementById("secret").textContent=game.selected.word','alt full')}<br><br>
+  el.innerHTML=`${liveHudHTML()}
+    <div class="row"><span class="tag">${esc(p.name)}</span><span class="tag">${esc(w.level)} • ${esc(w.cat)}</span></div>
+    <div class="panel" style="margin-top:16px;text-align:center"><h2>🤫 فقط اجراکننده ببیند!</h2><p>گوشی را طوری بگیر که بقیه کلمه را نبینند.</p>
+    <div class="flip-stage"><div class="flip-card" id="secret">🔒 کلمه مخفی است</div></div>
+    ${btn('👁 نمایش / مخفی‌سازی کلمه','toggleSecret()','alt full')}<br><br>
     ${btn('▶ شروع زمان‌سنج','beginRound()','green full')}</div>`;
+}
+function toggleSecret(){
+  const box=document.getElementById('secret');
+  if(!box)return;
+  const shown=box.classList.toggle('revealed');
+  box.textContent=shown?game.selected.word:'🔒 کلمه مخفی است';
+  beep(shown?740:440,.06,'triangle');
 }
 function beginRound(){
   game.phase='play';game.started=true;
@@ -559,10 +779,19 @@ function beginRound(){
 function elapsed(){return Math.min(game.duration,Math.max(0,game.duration-Math.ceil((game.endAt-Date.now())/1000)))}
 function playPage(){
   const p=current(),r=game.rules||RULE_DEFAULT.team;
-  el.innerHTML=`<div class="row"><span class="tag">${esc(p.name)}</span><span class="tag">${game.mode==='individual'?'تلاش '+game.attempt:esc(game.selected.level)}</span></div>
+  const circ=2*Math.PI*60;
+  el.innerHTML=`${liveHudHTML()}
+    <div class="row"><span class="tag">${esc(p.name)}</span><span class="tag">${game.mode==='individual'?'تلاش '+game.attempt:esc(game.selected.level)}</span></div>
     <div class="panel" style="text-align:center"><p>🎭 ${esc(game.selected.cat)}</p>
       <div class="word">${esc(game.selected.word)}</div>
-      <div class="timer" id="clock">${game.duration}</div><p class="muted">ثانیه باقی‌مانده</p>
+      <div class="ring-wrap" id="ringWrap">
+        <svg viewBox="0 0 142 142" width="142" height="142">
+          <circle class="ring-bg" cx="71" cy="71" r="60"/>
+          <circle class="ring-fg" id="ringFg" cx="71" cy="71" r="60" stroke-dasharray="${circ}" stroke-dashoffset="0"/>
+        </svg>
+        <div class="timer-num" id="clock">${game.duration}</div>
+      </div>
+      <p class="muted">ثانیه باقی‌مانده</p>
       <div class="grid2">${btn('✅ حدس صحیح','correct()','green')}${btn('❌ حدس نزدند','wrong()','red')}</div>
       ${game.mode==='team'?`<div class="referee-box"><div class="row"><b>🟨 اخطارهای این اجرا</b><span class="warning-counter" id="turnWarn">${game.turnWarnings||0} از ۲</span></div>
         <p class="tiny">لب‌زدن یا خطای اجرا؛ هر ${r.warningEvery} اخطار تجمعی، ${r.warningPenalty} امتیاز. دو اخطار در همین اجرا: پایان فوری اجرا.</p>
@@ -571,8 +800,15 @@ function playPage(){
       <p class="tiny">با ثبت نتیجه، زمان‌سنج فوراً متوقف می‌شود.</p>
     </div>`;
   const update=()=>{
-    let rem=Math.max(0,Math.ceil((game.endAt-Date.now())/1000)),c=document.getElementById('clock');
-    if(c){c.textContent=rem;c.classList.toggle('warning',rem<=15)}
+    let rem=Math.max(0,Math.ceil((game.endAt-Date.now())/1000));
+    const c=document.getElementById('clock'),wrap=document.getElementById('ringWrap'),fg=document.getElementById('ringFg');
+    if(c)c.textContent=rem;
+    if(wrap)wrap.classList.toggle('warning',rem<=15);
+    if(fg){
+      const ratio=rem/Math.max(1,game.duration);
+      fg.style.strokeDashoffset=String(circ*(1-ratio));
+    }
+    if(rem>0&&rem<=5&&rem!==lastBeepSec){lastBeepSec=rem;beep(880,.07,'sine')}
     if(rem<=0){clearInterval(tick);tick=null;wrong(true)}
   };
   update();tick=setInterval(update,250);
@@ -587,6 +823,7 @@ function registerWarning(){
   const time=elapsed();
   p.history.push({type:'warning',time,word:game.selected.word,turnWarnings:game.turnWarnings,penalty:penVal});
   game.events.push({player:p.id,type:'warning',time,penalty:penVal});
+  navigator.vibrate?.([80,50,80]);beep(240,.18,'sawtooth');
   save();
   if(game.turnWarnings>=2){
     const e=freeze();p.acts++;p.failures++;
@@ -597,12 +834,13 @@ function registerWarning(){
   }
   const counter=document.getElementById('turnWarn');if(counter)counter.textContent=game.turnWarnings+' از ۲';
   const total=document.getElementById('totalWarn');if(total)total.textContent=p.warnings;
-  if(penalize)alert(`🟨 اخطار تجمعی شماره ${p.warnings} تیم! ${Math.abs(r.warningPenalty)} امتیاز کسر شد.`);
+  showToast(penalize?`اخطار ${p.warnings} و ${Math.abs(r.warningPenalty)} امتیاز کسر شد`:`اخطار ${p.warnings} ثبت شد`);
 }
 function freeze(){if(tick){clearInterval(tick);tick=null}let e=elapsed();game.elapsed=e;game.started=false;return e}
 function correct(){
   if(game.phase!=='play')return;
   const e=freeze();
+  beep(980,.14,'triangle');launchConfetti(45);
   if(game.mode==='individual'){game.pendingElapsed=e;game.phase='guesser';page='guesser';save();render()}
   else{
     let p=current(),r=game.rules||RULE_DEFAULT.team;
@@ -616,7 +854,8 @@ function correct(){
 }
 function guesserPage(){
   let p=current(),r=game.rules||RULE_DEFAULT.individual;
-  el.innerHTML=`${header('چه کسی درست حدس زد؟ 🎯','زمان ثبت شد: '+game.pendingElapsed+' ثانیه')}
+  el.innerHTML=`${liveHudHTML()}
+    ${header('چه کسی درست حدس زد؟ 🎯','زمان ثبت شد: '+game.pendingElapsed+' ثانیه')}
     <div class="panel"><p>اجراکننده: <b>${esc(p.name)}</b></p>
     ${game.players.filter(x=>x.id!==p.id).map(x=>`<button class="option purple" onclick="assignGuesser(${x.id})"><span><strong>${esc(x.name)}</strong></span><span>+${r.guesser}</span></button>`).join('')}
     <p class="tiny">حدس‌زننده بعدی اجرا می‌کند.</p></div>`;
@@ -637,6 +876,7 @@ function assignGuesser(id){
 function wrong(timeout=false){
   if(game.phase!=='play')return;
   const e=freeze(),p=current();
+  beep(260,.2,'sawtooth');
   if(game.mode==='individual'&&game.attempt===1){
     p.history.push({type:'attemptFail',time:e,word:game.selected.word});
     game.attempt=2;game.phase='select';save();page='select';render();return;
@@ -655,16 +895,18 @@ function wrong(timeout=false){
 function completeTurn(message){game.round++;game.attempt=1;game.phase='between';game.lastMessage=message;save();page='between';render()}
 function betweenPage(){
   let done=game.round>=game.rounds;
-  el.innerHTML=`<div class="hero"><div class="logo">${done?'🏆':'🎉'}</div><h2>${esc(game.lastMessage)}</h2><p>${done?'مسابقه تمام شد!':'آماده نوبت بعدی؟'}</p></div>
-    <div class="panel"><h3>جدول امتیازها</h3>${[...game.players].sort((a,b)=>b.score-a.score).map((x,i)=>`<div class="score"><span>${i+1}. ${esc(x.name)}</span><b>${x.score} امتیاز</b></div>`).join('')}</div>
-    ${btn(done?'🏆 نمایش کارت‌ها و نتایج':'▶ نوبت بعدی',done?'finish()':'nextTurn()','full')}<br><br>${btn('ویرایش امتیازها','editScores()','alt full')}`;
+  if(done)launchConfetti(90);
+  el.innerHTML=`${liveHudHTML()}
+    <div class="hero"><div class="logo">${done?'🏆':'🎉'}</div><h2>${esc(game.lastMessage)}</h2><p>${done?'مسابقه تمام شد!':'آماده نوبت بعدی؟'}</p></div>
+    <div class="panel"><h3>جدول امتیازها</h3>${[...game.players].sort((a,b)=>b.score-a.score).map((x,i)=>`<div class="score"><span>${i===0?'🥇':i===1?'🥈':i===2?'🥉':'⭐'} ${esc(x.name)}</span><b>${x.score} امتیاز</b></div>`).join('')}</div>
+    ${btn(done?'🏆 نمایش کارت‌ها و تحلیل بازی':'▶ نوبت بعدی',done?'finish()':'nextTurn()','full')}<br><br>${btn('ویرایش امتیازها','editScores()','alt full')}`;
 }
 function nextTurn(){if(game.mode==='team')game.actor=(game.actor+1)%game.players.length;game.phase='select';save();page='select';render()}
-function showScores(){alert(game.players.map(p=>p.name+': '+p.score).join('\n'))}
+function showScores(){showToast(game.players.map(p=>`${p.name}: ${p.score}`).join(' • '))}
 function editScores(){
   const pwd=prompt('برای تأیید مسئول بازی، عبارت «تایید» را وارد کنید:');if(pwd!=='تایید')return;
   for(const p of game.players){let v=prompt('امتیاز اصلاح‌شده '+p.name,p.score);if(v!==null&&Number.isFinite(Number(v)))p.score=Number(v)}
-  save();render();
+  save();showToast('امتیازها به‌روزرسانی شدند');render();
 }
 function finish(){if(!game)return;game.phase='results';archiveMatch();save();page='results';render()}
 
@@ -723,6 +965,22 @@ function commentary(p){
   if(p.acts>=2&&p.actSuccess===0)return `${p.name} سبک تازه‌ای در هنر بی‌کلام ابداع کرد؛ منتظریم دنیا قدرش را بداند! 😄`;
   return `${p.name} با انرژی و حضورش، سهم خودش را در خنده‌های این مسابقه ثبت کرد!`;
 }
+function matchAnalyticsHTML(){
+  const totalActs=game.players.reduce((s,p)=>s+(p.acts||0),0);
+  const totalOk=game.players.reduce((s,p)=>s+(p.actSuccess||0),0);
+  const rate=totalActs?Math.round(totalOk/totalActs*100):0;
+  const allTimes=game.players.flatMap(p=>p.actTimes||[]);
+  const avgSec=allTimes.length?Math.round(allTimes.reduce((a,b)=>a+b,0)/allTimes.length):0;
+  const totalBonus=game.players.reduce((s,p)=>s+(p.speedPoints||0),0);
+  return `<div class="panel"><h3>📊 گزارش و تحلیل سریع بازی</h3>
+    <div class="analytics-grid">
+      <div class="kpi"><b>${game.round}</b><span>نوبت انجام‌شده</span></div>
+      <div class="kpi"><b>${rate}٪</b><span>نرخ موفقیت اجرا</span></div>
+      <div class="kpi"><b>${avgSec?avgSec+'ث':'—'}</b><span>میانگین زمان اجرا</span></div>
+      <div class="kpi"><b>+${totalBonus}</b><span>پاداش سرعت کل</span></div>
+    </div>
+  </div>`;
+}
 function matchRecordsHTML(){
   const recs=[];
   const allGuess=game.players.flatMap(p=>(p.guessTimes||[]).map(t=>({name:p.name,t})));
@@ -752,15 +1010,23 @@ function shareCardByRank(i){shareCard(playerByRank(i).id)}
 function resultCardHTML(p,i){
   const ranked=rankedPlayers(),isChamp=p.score===ranked[0].score;
   const {main,sub}=titlePair(p,i);
+  const st=stats(p);
+  const speedScore=st.fast===null?20:Math.max(15,Math.min(100,Math.round((90-st.fast)/.75)));
   const emoji=['👑','😎','🤩','🥳','🤹'][i%5];
   const photo=p.photo?`<img alt="عکس بازیکن" src="${esc(p.photo)}">`:`<span class="fallback">${emoji}</span>`;
+  const rankBadge=i===0?'🥇 مقام اول':i===1?'🥈 مقام دوم':i===2?'🥉 مقام سوم':`#${i+1}`;
   return `<section class="party-card-wrap">
     <div class="party-card">
+      <div class="card-top-meta"><span class="rank-chip">${rankBadge}</span><span>${esc(v4.club)}</span></div>
       <div class="party-avatar">${isChamp?'<span class="party-crown">👑</span>':''}${photo}</div>
       <h3>${esc(p.name)}</h3>
       <div class="party-title">${esc(main)}</div>
       <span class="party-sub">${esc(sub)}</span>
       <div class="party-stats">${cardStat(p).map(([e,v,k])=>`<div class="party-stat"><b>${e} ${v}</b><small>${k}</small></div>`).join('')}</div>
+      <div class="meter-box">
+        <div class="meter-label"><span>شاخص هیجان و سرعت کارت</span><span>${Math.round((st.rate+speedScore)/2)}/100</span></div>
+        <div class="meter-track"><div class="meter-fill" style="width:${Math.round((st.rate+speedScore)/2)}%"></div></div>
+      </div>
       <div class="party-quote">🎙 ${esc(commentary(p))}</div>
     </div>
     <div class="party-card-actions">
@@ -777,8 +1043,9 @@ function resultsPage(){
       <p>${tied?'قهرمان‌های مشترک: '+ranked.filter(p=>p.score===max).map(p=>esc(p.name)).join(' و '):'قهرمان امشب: '+esc(ranked[0].name)} • ${max} امتیاز</p>
     </div>
     <div class="panel"><h3>🏆 جدول امتیازات</h3>${ranked.map((p,i)=>`<div class="score"><span>${i===0?'🥇':i===1?'🥈':i===2?'🥉':'⭐'} ${esc(p.name)}</span><b>${p.score} امتیاز</b></div>`).join('')}</div>
+    ${matchAnalyticsHTML()}
     ${matchRecordsHTML()}
-    <h2>🎭 کارت‌های بامزه ${game.mode==='team'?'تیم‌ها':'بازیکنان'}</h2>
+    <h2>🃏 کارت‌های کلکسیونی ${game.mode==='team'?'تیم‌ها':'بازیکنان'}</h2>
     <p class="muted">کارت‌ها از بیشترین امتیاز به کمترین مرتب شده‌اند؛ لقب‌ها ویژه همین مسابقه‌اند.</p>
     ${ranked.map((p,i)=>resultCardHTML(p,i)).join('')}
     ${game.mode==='individual'&&tied?'<div class="notice">امتیاز نفرات اول برابر است؛ می‌توانید یک دور اضافه برگزار کنید.</div>':''}
@@ -796,7 +1063,7 @@ function photoPrompt(id){
       cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
       p.photo=cv.toDataURL('image/jpeg',.72);
       if(p.profileId){let pr=getProfile(p.profileId);if(pr){pr.photo=p.photo;persistV4()}}
-      URL.revokeObjectURL(url);save();render();
+      URL.revokeObjectURL(url);save();showToast('عکس کارت به‌روزرسانی شد');render();
     };
     img.src=url;
   };
@@ -807,6 +1074,7 @@ async function cardCanvas(p){
   const c=document.createElement('canvas');c.width=900;c.height=1240;const x=c.getContext('2d');
   const ranked=rankedPlayers(),i=ranked.findIndex(q=>q.id===p.id),isChamp=p.score===ranked[0].score;
   const {main,sub}=titlePair(p,Math.max(0,i));
+  const dateFa=new Date().toLocaleDateString('fa-IR');
   const grad=x.createLinearGradient(0,0,900,1240);grad.addColorStop(0,'#261064');grad.addColorStop(.42,'#7132b3');grad.addColorStop(1,'#e057ad');
   x.fillStyle=grad;x.fillRect(0,0,900,1240);
   const circle=(cx,cy,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()};
@@ -815,7 +1083,7 @@ async function cardCanvas(p){
   for(let k=0;k<32;k++)circle((k*173+31)%900,(k*257+89)%1240,k%3+2,k%2?'#ffe5a8a9':'#ffb7f8a9');
   x.strokeStyle='#ffdf83';x.lineWidth=9;x.strokeRect(22,22,856,1196);
   box(48,42,804,105,26,'#7e2ac8','#ffd977');
-  txt('🎭 کارت اختصاصی پانتومیم 🎉',450,96,43,'#fff2c6');
+  txt(`🎭 کارت اختصاصی پانتومیم • ${dateFa}`,450,96,38,'#fff2c6');
   circle(450,295,143,'#ffdb79');circle(450,295,134,'#a95be0');
   if(p.photo){
     try{const im=new Image();im.src=p.photo;await im.decode();x.save();x.beginPath();x.arc(450,295,125,0,Math.PI*2);x.clip();const sc=Math.max(250/im.width,250/im.height);x.drawImage(im,450-im.width*sc/2,295-im.height*sc/2,im.width*sc,im.height*sc);x.restore()}
@@ -833,13 +1101,13 @@ async function cardCanvas(p){
   lines.slice(0,3).forEach((ln,n)=>txt(ln,450,1076+n*30,23,'#572653',700));
   return c;
 }
-async function exportCard(id){let p=game.players.find(x=>x.id===id),a=document.createElement('a');a.download='pantomime-'+p.name+'.png';a.href=(await cardCanvas(p)).toDataURL('image/png');a.click()}
+async function exportCard(id){let p=game.players.find(x=>x.id===id),a=document.createElement('a');a.download='pantomime-'+p.name+'.png';a.href=(await cardCanvas(p)).toDataURL('image/png');a.click();showToast('کارت ذخیره شد')}
 async function shareCard(id){
   let p=game.players.find(x=>x.id===id),c=await cardCanvas(p);
   c.toBlob(async blob=>{
     let file=new File([blob],'pantomime-'+p.name+'.png',{type:'image/png'});
     if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'کارت پانتومیم '+p.name})}catch{}}
-    else{exportCard(id);alert('تصویر کارت ذخیره شد؛ می‌توانید آن را از گالری ارسال کنید.')}
+    else{exportCard(id);showToast('تصویر کارت ذخیره شد؛ از گالری ارسال کنید.')}
   },'image/png');
 }
 
@@ -850,8 +1118,8 @@ function profilesPage(){
     cards+
     `<div class="panel"><div class="field"><label>بازیکن جدید</label><input id="profileName" maxlength="28" placeholder="نام بازیکن"></div>${btn('➕ افزودن پروفایل','addProfile()','green full')}</div>`;
 }
-function renameClub(){v4.club=document.getElementById('clubName').value.trim()||'باشگاه دورهمی';persistV4();render()}
-function addProfile(){let name=document.getElementById('profileName').value.trim();if(!name)return;if(v4.profiles.some(p=>p.name===name))return alert('این نام قبلاً ثبت شده است.');getOrCreateProfile(name);render()}
+function renameClub(){v4.club=document.getElementById('clubName').value.trim()||'باشگاه دورهمی';persistV4();showToast('نام باشگاه ذخیره شد');render()}
+function addProfile(){let name=document.getElementById('profileName').value.trim();if(!name)return;if(v4.profiles.some(p=>p.name===name))return showToast('این نام قبلاً ثبت شده است.');getOrCreateProfile(name);showToast('پروفایل اضافه شد');render()}
 function showProfile(id){if(!getProfile(id))return;window.currentProfileId=id;page='profile';render()}
 function profilePage(){
   let p=getProfile(window.currentProfileId);if(!p){page='profiles';return render()}
@@ -859,7 +1127,7 @@ function profilePage(){
   el.innerHTML=`<div class="hero"><div class="logo">${p.photo?`<img src="${p.photo}" style="width:110px;height:110px;object-fit:cover;border-radius:50%">`:'👑'}</div><h1>${esc(p.name)}</h1><p>${esc(v4.club)}</p></div>
     <div class="panel"><div class="grid3">${[['مسابقه',s.matches],['قهرمانی',s.wins],['حدس صحیح',s.guesses],['اجرای موفق',s.success],['موفقیت اجرا',s.rate===null?'—':s.rate+'٪'],['سریع‌ترین حدس',s.fast===null?'—':s.fast+' ث']].map(([k,v])=>`<div class="stat"><b>${v}</b><small>${k}</small></div>`).join('')}</div>
     <p>تلاش اول: ${s.first} • تلاش دوم: ${s.second} • رکورد امتیاز: ${s.best??'—'}</p>${btn('📸 تغییر عکس پروفایل',`profilePhoto('${p.id}')`,'alt full')}</div>
-    <div class="panel"><h3>تاریخچه مسابقات</h3>${historyFor(p.id).slice().reverse().map(({match:m,player:x})=>`<div class="category"><span>${new Date(m.completedAt).toLocaleDateString('fa-IR')}</span><b>${x.score} امتیاز</b></div>`).join('')||'<p>هنوز مسابقه‌ای ثبت نشده است.</p>'}</div>
+    <div class="panel"><h3>تاریخچه مسابقات</h3>${historyFor(p.id).slice().reverse().map(({match:m,player:x})=>`<div class="category-card"><div class="cat-head"><span>${new Date(m.completedAt).toLocaleDateString('fa-IR')}</span></div><b>${x.score} امتیاز</b></div>`).join('')||'<p>هنوز مسابقه‌ای ثبت نشده است.</p>'}</div>
     ${btn('بازگشت به باشگاه','page="profiles";render()','alt full')}`;
 }
 function profilePhoto(id){
@@ -873,7 +1141,7 @@ function profilePhoto(id){
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);
       let p=getProfile(id);p.photo=c.toDataURL('image/jpeg',.65);
       if(game)game.players.filter(x=>x.profileId===id).forEach(x=>x.photo=p.photo);
-      persistV4();if(game)saveGameV4();URL.revokeObjectURL(url);render();
+      persistV4();if(game)saveGameV4();URL.revokeObjectURL(url);showToast('عکس پروفایل ذخیره شد');render();
     };
     img.src=url;
   };
@@ -890,7 +1158,7 @@ function bankPage(){
     </div>
     <div class="panel">
       <div class="row"><h3>کلمات شخصی (${custom.length})</h3>${btn('خروجی JSON','exportWords()','alt sm')}</div>
-      ${custom.length?custom.map(w=>`<div class="category"><div><strong>${esc(w.word)}</strong><br><span class="tiny">${esc(w.cat)} • ${w.level}</span></div>${btn('حذف',`removeWord('${w.id}')`,'red sm')}</div>`).join(''):'<p>هنوز کلمه‌ای اضافه نشده است.</p>'}
+      ${custom.length?custom.map(w=>`<div class="score"><div><strong>${esc(w.word)}</strong><br><span class="tiny">${esc(w.cat)} • ${w.level}</span></div>${btn('حذف',`removeWord('${w.id}')`,'red sm')}</div>`).join(''):'<p>هنوز کلمه‌ای اضافه نشده است.</p>'}
       <label class="btn alt sm" style="display:block;text-align:center;margin-top:10px">📥 واردکردن بانک شخصی<input type="file" accept=".json,application/json" style="display:none" onchange="importWords(this)"></label>
     </div>
     <div class="panel">
@@ -919,8 +1187,8 @@ function loadBaseBank(input,mode){
       if(mode==='replace'&&!confirm(`بانک فعلی با ${incoming.length} عبارت جایگزین شود؟ کلمات شخصی محفوظ می‌مانند.`))return;
       let updated=mode==='replace'?incoming:cleanBankFile([...BANK,...incoming]);
       localStorage.setItem('pant_base_bank_v3',JSON.stringify(updated));BANK=updated;
-      alert('بانک با موفقیت به‌روزرسانی شد. تعداد کلمات اصلی: '+BANK.length);render();
-    }catch(e){alert('فایل وارد نشد: '+e.message)}
+      showToast('بانک به‌روزرسانی شد: '+BANK.length);render();
+    }catch(e){showToast('فایل وارد نشد: '+e.message)}
   };
   reader.readAsText(f,'UTF-8');
 }
@@ -932,9 +1200,9 @@ function exportFullBank(){
 function resetBaseBank(){if(!confirm('بانک اصلی به نسخه اولیه برگردد؟'))return;localStorage.removeItem('pant_base_bank_v3');BANK=[...DEFAULT_BANK];render()}
 function addWord(){
   let word=document.getElementById('newWord').value.trim().replace(/\s+/g,' '),cat=document.getElementById('newCat').value,level=document.getElementById('newLevel').value;
-  if(!word)return alert('کلمه را وارد کنید.');
-  if(allWords().some(w=>w.word.toLowerCase()===word.toLowerCase()&&w.cat===cat&&w.level===level))return alert('این کلمه در همین دسته و سطح وجود دارد.');
-  custom.push({id:'CUSTOM-'+Date.now(),cat,level,word});persistCustom();render();
+  if(!word)return showToast('کلمه را وارد کنید.');
+  if(allWords().some(w=>w.word.toLowerCase()===word.toLowerCase()&&w.cat===cat&&w.level===level))return showToast('این کلمه قبلاً وجود دارد.');
+  custom.push({id:'CUSTOM-'+Date.now(),cat,level,word});persistCustom();showToast('کلمه اضافه شد');render();
 }
 function removeWord(id){if(confirm('این کلمه حذف شود؟')){custom=custom.filter(w=>w.id!==id);persistCustom();render()}}
 function exportWords(){let b=new Blob([JSON.stringify(custom,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-pantomime-words.json';a.click();URL.revokeObjectURL(a.href)}
@@ -951,8 +1219,8 @@ function importWords(input){
         if(!word||[...BANK,...custom].some(x=>x.word===word&&x.cat===canonicalCat(w.cat)&&x.level===w.level))continue;
         custom.push({id:'CUSTOM-'+Date.now()+'-'+added,word,cat:canonicalCat(w.cat),level:w.level});added++;
       }
-      persistCustom();alert(added+' کلمه وارد شد.');render();
-    }catch{alert('فایل JSON معتبر نیست.')}
+      persistCustom();showToast(added+' کلمه وارد شد.');render();
+    }catch{showToast('فایل JSON معتبر نیست.')}
   };
   r.readAsText(f);
 }
@@ -975,8 +1243,8 @@ function importBackup(input){
       localStorage.setItem('pant_game',JSON.stringify(game));
       localStorage.setItem('pant_custom',JSON.stringify(custom));
       writeChain=writeChain.then(()=>dbPut('state',v4)).then(()=>dbPut('game',game));
-      page='home';render();alert('پشتیبان بازیابی شد.');
-    }catch(e){alert('فایل پشتیبان معتبر نیست: '+e.message)}
+      page='home';render();showToast('پشتیبان بازیابی شد.');
+    }catch(e){showToast('فایل پشتیبان معتبر نیست.')}
   };
   r.readAsText(f);
 }
@@ -994,6 +1262,7 @@ function drivePageRender(){
     ${btn('بازگشت','page="home";render()','full')}`;
 }
 
+initTheme();
 openDB().then(async()=>{
   let x=await dbGet('state');if(x&&x.updatedAt>v4.updatedAt){v4=x;localStorage.setItem(V4_KEY,JSON.stringify(v4))}
   let g=await dbGet('game');if(g&&!game){game=g;localStorage.setItem('pant_game',JSON.stringify(g));page='resume'}
