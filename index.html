@@ -1,347 +1,1007 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>پانتومیم</title>
-  <style>
-    :root {
-      --bg: #0b1020;
-      --surface: #141c33;
-      --surface-2: #1d294a;
-      --text: #f8fafc;
-      --muted: #9aa8c7;
-      --accent: #f59e0b;
-      --ok: #22c55e;
-      --skip: #ef4444;
-      --border: rgba(148, 163, 184, 0.2);
-      --tap: 48px;
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      font-family: system-ui, -apple-system, "Vazirmatn", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      background: rgba(11, 16, 32, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .topbar h1 { margin: 0; font-size: 1.05rem; }
-
-    .btn {
-      min-height: var(--tap);
-      padding: 0 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      touch-action: manipulation;
-    }
-
-    .btn:active { transform: scale(0.98); }
-
-    .main {
-      flex: 1;
-      width: 100%;
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 600px) {
-      .controls { grid-template-columns: 1fr auto auto; }
-    }
-
-    select {
-      min-height: var(--tap);
-      padding: 0 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.95rem;
-    }
-
-    .scoreboard {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .score-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .score-val { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
-
-    .stage {
-      flex: 1;
-      min-height: clamp(220px, 38dvh, 360px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 12px;
-    }
-
-    .timer {
-      font-size: clamp(2.2rem, 8vw, 3.5rem);
-      font-weight: 900;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-
-    .word {
-      font-size: clamp(1.6rem, 6vw, 2.8rem);
-      font-weight: 800;
-      word-break: break-word;
-    }
-
-    .cat-tag {
-      font-size: 0.85rem;
-      color: var(--muted);
-      background: var(--surface-2);
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .btn-ok { background: var(--ok); color: #052e16; border: none; }
-    .btn-skip { background: var(--skip); color: #fff; border: none; }
-
-    /* کشوی یکپارچه کلمات */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.65);
-      display: none;
-      z-index: 40;
-    }
-    .backdrop.open { display: block; }
-
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      width: min(90vw, 380px);
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      z-index: 50;
-      transform: translateX(100%);
-      transition: transform 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      padding: 14px;
-      gap: 10px;
-    }
-    .drawer.open { transform: translateX(0); }
-    .word-list { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-    .word-row {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.92rem;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پانتومیم | بازی دورهمی</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#5c39b2">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+  --ui-font:'Vazirmatn','Noto Sans Arabic',Tahoma,Arial,sans-serif;
+  --ink:#2c2350;
+  --muted:#736a8a;
+  --brand:#6245eb;
+  --brand2:#c44cce;
+  --accent:#ff9a51;
+}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip}
+body,button,input,select,textarea{font-family:var(--ui-font)!important}
+body{
+  margin:0;
+  min-height:100dvh;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 5%,#ffe2a8,transparent 29%),
+    radial-gradient(circle at 90% 14%,#f8b6e7,transparent 35%),
+    radial-gradient(circle at 12% 70%,#b9f6f0,transparent 36%),
+    #fff7fc;
+}
+button,input,select{font:inherit;line-height:1.65}
+button{cursor:pointer;border:0;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:not-allowed}
+h1,h2,h3,.brand,.option strong,.btn{font-weight:900;letter-spacing:-.35px}
+h1{font-size:clamp(26px,7vw,34px);margin:5px 0}
+h2{font-size:clamp(19px,5vw,23px);margin:6px 0 12px}
+h3{margin:0 0 12px}
+p{color:var(--muted);line-height:1.9}
+.shell{max-width:620px;margin:auto;padding:16px 16px calc(76px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 18px}
+.brand{
+  font-size:clamp(20px,5.5vw,24px);
+  background:linear-gradient(115deg,#4e23b6,#a13db8);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+.pill{
+  border-radius:30px;background:#fff;padding:10px 14px;min-height:42px;color:#6954bd;
+  font-size:12px;font-weight:800;box-shadow:0 5px 20px #4132a014;white-space:nowrap;
+}
+.hero{
+  text-align:center;border-radius:28px;padding:24px 16px;margin:12px 0 20px;
+  border:2px solid #ffffffad;
+  background:linear-gradient(130deg,var(--brand),var(--brand2) 53%,var(--accent));
+  box-shadow:0 14px 0 #ae52bd25,0 25px 50px #a754a745;
+  color:#fff;
+}
+.hero h1,.hero h2,.hero p{color:#fff}
+.hero .logo{font-size:clamp(58px,16vw,78px);filter:drop-shadow(0 10px 10px #2d0b6a55)}
+.panel{
+  background:linear-gradient(180deg,#fff,#fffafd);
+  border:2px solid #e9ddff;border-radius:24px;padding:18px;margin:12px 0;
+  box-shadow:0 12px 0 #bda5f32c,0 19px 33px #593c9830;
+}
+.option{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  text-align:right;border-radius:22px;padding:18px 16px;margin:12px 0;color:#fff;
+  border:2px solid #ffffffbf;
+  box-shadow:0 8px 0 #6a3ba848,0 15px 28px #6137a438;
+  transition:transform .14s,filter .14s;
+}
+.option:active,.btn:active{transform:scale(.98)}
+.option strong{font-size:clamp(16px,4.5vw,19px)}
+.option small{display:block;opacity:.92;margin-top:4px;font-size:12.5px}
+.option .emoji{font-size:clamp(30px,8vw,38px);flex-shrink:0}
+.purple{background:linear-gradient(110deg,#7650f5,#bc55e5)}
+.orange{background:linear-gradient(110deg,#ffb23d,#ff5f88)}
+.green{background:linear-gradient(110deg,#11cba4,#14aee4)}
+.dark{background:linear-gradient(120deg,#343060,#6256a2)}
+.btn{
+  background:#7356e8;color:#fff;border-radius:16px;padding:13px 16px;min-height:46px;
+  box-shadow:0 6px 13px #6849e724;transition:transform .14s;
+}
+.btn.alt{background:#eee8ff;color:#5b3cc4;box-shadow:none}
+.btn.red{background:linear-gradient(120deg,#ff6076,#ef476f)}
+.btn.green{background:linear-gradient(120deg,#0bbf8b,#1cb99d)}
+.btn.orange{background:linear-gradient(120deg,#ff9b42,#ff6e7d)}
+.btn.warning-btn{background:linear-gradient(110deg,#ffbe4d,#ff9656);color:#63360b;box-shadow:0 5px 14px #f3a44a50}
+.btn.full{width:100%}
+.btn.sm{padding:10px 12px;min-height:40px;font-size:12px}
+.btn:focus-visible,.option:focus-visible{outline:3px solid #ffac4d}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label{font-size:13px;color:#615b78;font-weight:700}
+input:not([type=checkbox]),select{
+  width:100%;min-height:46px;border:1px solid #e5dff6;background:#fbfaff;border-radius:12px;
+  padding:11px 13px;color:#29264c;outline-color:#8565e7;
+}
+input[type=checkbox]{width:22px;height:22px;flex-shrink:0;accent-color:#7457e7}
+.toggle{display:flex;align-items:center;gap:12px;padding:14px;background:#f4f0ff;border-radius:15px}
+.tag{background:linear-gradient(120deg,#eee7ff,#ffe6f1);color:#6842bb;font-weight:800;border-radius:20px;padding:7px 11px;font-size:12px;display:inline-block}
+.muted{color:#817b94;font-size:13px}
+.tiny{font-size:11px;color:#8d86a1}
+.category{
+  background:linear-gradient(110deg,#f7f2ff,#fff8f4);
+  border:1px solid #eee5ff;border-radius:17px;padding:12px;
+  display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin:8px 0;
+}
+.category strong{font-size:13px}
+.category button{background:#7659e8;color:#fff;border-radius:10px;padding:10px 12px;min-height:42px;font-weight:900;min-width:46px;box-shadow:0 4px 10px #6849e722}
+.category button.hard{background:#ff9852}
+.category button:disabled{background:#ddd7ed;box-shadow:none}
+.timer{font-size:clamp(46px,14vw,66px);font-weight:900;color:#7548e5;text-shadow:0 3px 0 #e6d7ff;text-align:center;font-variant-numeric:tabular-nums;margin:14px 0}
+.timer.warning{color:#ef4c70}
+.word{
+  background:linear-gradient(135deg,#f3eaff,#fff1f6);
+  border:2px dashed #ad8bf3;color:#5636bd;border-radius:22px;
+  text-align:center;padding:28px 12px;font-size:clamp(22px,6vw,34px);
+  font-weight:900;min-height:122px;display:grid;place-items:center;
+  overflow-wrap:anywhere;box-shadow:inset 0 4px 16px #bfa6f51b;
+}
+.score{background:linear-gradient(110deg,#f3eaff,#fff2e9);border-radius:14px;padding:12px;margin:7px 0;display:flex;justify-content:space-between;gap:8px}
+.score b{color:#6648ca}
+.stat{background:#f4efff;padding:12px 6px;border-radius:15px;text-align:center}
+.stat b{display:block;font-size:clamp(18px,5vw,22px);color:#5c42bd}
+.stat small{font-size:11px;color:#746b8b}
+.notice{padding:12px;background:#fff6e8;color:#9a6424;border-radius:13px;font-size:13px;line-height:1.9;margin:10px 0}
+.referee-box{margin-top:16px;padding:14px;border-radius:18px;background:linear-gradient(120deg,#fff3cf,#fff9e9);border:1px solid #f6d482;text-align:right}
+.referee-box .tiny{line-height:1.9;color:#8d6925}
+.warning-counter{background:#ffe2a2;padding:6px 12px;border-radius:20px;font-weight:900;color:#82520e}
+.rules-panel summary{cursor:pointer;font-weight:900;color:#6541b7;padding:7px 0}
+.rules-panel .field label{font-size:11px}
+.record-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:#f8f4ff;margin:7px 0;font-size:13px}
+.record-row b{color:#5e39c6}
+.party-card-wrap{margin:20px 0 26px;padding:12px;border-radius:28px;background:linear-gradient(140deg,#fff9fd,#f1eaff);border:2px solid #e4d5ff;box-shadow:0 15px 35px #6c42a42b}
+.party-card{
+  position:relative;isolation:isolate;overflow:hidden;text-align:center;color:#fff;
+  border:3px solid #ffda7c;border-radius:25px;padding:0 14px 20px;
+  background:radial-gradient(circle at 90% 3%,#ffb76c,transparent 34%),radial-gradient(circle at 7% 55%,#d046c7,transparent 50%),linear-gradient(145deg,#32167c,#7030b5 52%,#e25bb5);
+  box-shadow:inset 0 0 0 5px #ffffff1b,0 10px 22px #44207552;
+}
+.party-card:before{content:'✦    ✨    ✦    ✨    ✦';display:block;font-size:clamp(14px,4vw,22px);letter-spacing:4px;color:#ffe69c;opacity:.85;margin-top:8px}
+.party-avatar{
+  width:clamp(104px,28vw,128px);height:clamp(104px,28vw,128px);position:relative;margin:4px auto 6px;border-radius:50%;
+  border:5px solid #ffe58c;outline:5px solid #a974ee;
+  background:linear-gradient(135deg,#a85be7,#fa95a4);
+  box-shadow:0 12px 0 #35156e,0 18px 25px #150b55a3;
+  display:grid;place-items:center;transform:rotate(-3deg);
+}
+.party-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.party-avatar .fallback{font-size:clamp(46px,13vw,66px);line-height:1}
+.party-crown{position:absolute;z-index:2;left:50%;top:-34px;transform:translateX(-50%) rotate(7deg);font-size:42px;filter:drop-shadow(0 4px 2px #6a2d2a)}
+.party-card h3{font-size:clamp(22px,6vw,27px);color:#fff;margin:12px 0 2px;text-shadow:0 3px 0 #301058}
+.party-title{
+  display:inline-block;background:linear-gradient(90deg,#ffd369,#fff0a8,#ffb840);
+  border:2px solid #fff1b2;color:#572166;border-radius:999px;padding:7px 15px;
+  font-size:clamp(13px,3.8vw,15px);font-weight:900;box-shadow:0 6px 0 #9a4d63;margin:6px 0 10px;max-width:100%;line-height:1.7;
+}
+.party-sub{display:block;font-size:12px;color:#ffeec2;font-weight:800;margin-bottom:12px}
+.party-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.party-stat{padding:10px 4px;border-radius:16px;background:#ffffff23;border:1px solid #ffffff3d;box-shadow:inset 0 1px #ffffff33}
+.party-stat b{display:block;font-size:clamp(16px,4.5vw,22px);color:#fff}
+.party-stat small{font-size:10px;color:#fff8ff;font-weight:800;display:block;line-height:1.8}
+.party-quote{
+  margin:14px 0 2px;padding:12px 11px;
+  background:linear-gradient(135deg,#fff6db,#ffe1f3);color:#56245b;
+  border-radius:15px;border:2px solid #ffdf83;line-height:2;font-size:12px;font-weight:800;
+  box-shadow:0 5px 0 #822f9966;
+}
+.party-card-actions{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;padding:14px 0 0}
+.party-card-actions button{border:0;border-radius:999px;padding:10px 14px;min-height:42px;background:#eee4ff;color:#5d37ab;font-weight:900;flex:1 1 110px}
+.party-card-actions button:nth-child(2){background:#7049ec;color:#fff}
+.party-card-actions button:nth-child(3){background:#0ebf9c;color:#fff}
+.footer{text-align:center;color:#a19aae;font-size:11px;margin-top:24px}
+canvas{max-width:100%}
+@media(max-width:520px){
+  .grid2{grid-template-columns:1fr}
+}
+@media(max-width:390px){
+  .shell{padding:12px 12px calc(70px + env(safe-area-inset-bottom))}
+  .category strong{font-size:11.5px}
+  .category button{min-width:42px;padding:9px}
+  .party-card{padding-left:9px;padding-right:9px}
+}
+@media(prefers-reduced-motion:reduce){.btn,.option{transition:none}}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <button class="btn" id="openDrawer" type="button">☰ کلمات</button>
-    <h1>پانتومیم</h1>
-    <button class="btn" id="resetGame" type="button">ریست</button>
-  </header>
+<div class="shell">
+  <div class="top">
+    <div class="brand">🎭 پانتومیم</div>
+    <button class="pill" id="homeBtn">⌂ صفحه اصلی</button>
+  </div>
+  <main id="app"></main>
+  <div class="footer">بازی دورهمی • نسخه آماده GitHub • ذخیره محلی و آفلاین</div>
+</div>
+<script>
+const CATS=['فیلم و سریال','ضرب‌المثل و اصطلاحات','شغل‌ها و حرفه‌ها','حیوانات و طبیعت','اشیاء و وسایل','احساسات و رفتارها','مشاهیر','تاریخ','موقعیت‌های خنده‌دار و روزمره','ورزش و سرگرمی','خوراکی‌ها و آشپزی','مکان‌ها و سفر','فناوری و اختراعات','خنده‌بازار'];
+const ICONS=['🎬','📖','🧑‍🚒','🐾','🧰','🎭','🌟','🏛️','😅','⚽','🍕','🌍','🤖','😂'];
 
-  <main class="main">
-    <section class="controls">
-      <select id="categorySelect">
-        <option value="all">همه دسته‌ها</option>
-        <option value="فیلم و سریال">فیلم و سریال</option>
-        <option value="ضرب‌المثل">ضرب‌المثل</option>
-        <option value="شغل و روزمره">شغل و روزمره</option>
-      </select>
-      <button class="btn" id="toggleTimer" type="button">شروع تایمر</button>
-      <button class="btn" id="nextWord" type="button">کلمه بعد</button>
-    </section>
+const FALLBACK_BANK=[
+  {"id":"PAN-0001","cat":"فیلم و سریال","level":"متوسط","word":"پایتخت"},
+  {"id":"PAN-0002","cat":"فیلم و سریال","level":"سخت","word":"جدایی نادر از سیمین"},
+  {"id":"PAN-0003","cat":"ضرب‌المثل و اصطلاحات","level":"متوسط","word":"از کاه کوه ساختن"},
+  {"id":"PAN-0004","cat":"ضرب‌المثل و اصطلاحات","level":"سخت","word":"آب در کوزه و ما تشنه‌لبان"},
+  {"id":"PAN-0005","cat":"شغل‌ها و حرفه‌ها","level":"متوسط","word":"بدلکار"},
+  {"id":"PAN-0006","cat":"شغل‌ها و حرفه‌ها","level":"سخت","word":"متخصص خنثی‌سازی بمب"},
+  {"id":"PAN-0007","cat":"حیوانات و طبیعت","level":"متوسط","word":"آفتاب‌پرست"},
+  {"id":"PAN-0008","cat":"حیوانات و طبیعت","level":"سخت","word":"پلاتیپوس"},
+  {"id":"PAN-0009","cat":"اشیاء و وسایل","level":"متوسط","word":"جاروبرقی رباتیک"},
+  {"id":"PAN-0010","cat":"اشیاء و وسایل","level":"سخت","word":"دستگاه دروغ‌سنج"},
+  {"id":"PAN-0011","cat":"احساسات و رفتارها","level":"متوسط","word":"عذاب وجدان"},
+  {"id":"PAN-0012","cat":"احساسات و رفتارها","level":"سخت","word":"خنده عصبی"},
+  {"id":"PAN-0013","cat":"مشاهیر","level":"متوسط","word":"چارلی چاپلین"},
+  {"id":"PAN-0014","cat":"مشاهیر","level":"سخت","word":"نیکولا تسلا"},
+  {"id":"PAN-0015","cat":"تاریخ","level":"متوسط","word":"تخت جمشید"},
+  {"id":"PAN-0016","cat":"تاریخ","level":"سخت","word":"پیمان ورسای"},
+  {"id":"PAN-0017","cat":"موقعیت‌های خنده‌دار و روزمره","level":"متوسط","word":"گم کردن کلید"},
+  {"id":"PAN-0018","cat":"موقعیت‌های خنده‌دار و روزمره","level":"سخت","word":"تمام شدن آب زیر دوش"},
+  {"id":"PAN-0019","cat":"ورزش و سرگرمی","level":"متوسط","word":"ضربه قیچی‌برگردان"},
+  {"id":"PAN-0020","cat":"ورزش و سرگرمی","level":"سخت","word":"قانون آوانتاژ"},
+  {"id":"PAN-0021","cat":"خوراکی‌ها و آشپزی","level":"متوسط","word":"کباب کوبیده"},
+  {"id":"PAN-0022","cat":"خوراکی‌ها و آشپزی","level":"سخت","word":"سوفله شکلات"},
+  {"id":"PAN-0023","cat":"مکان‌ها و سفر","level":"متوسط","word":"جزیره کیش"},
+  {"id":"PAN-0024","cat":"مکان‌ها و سفر","level":"سخت","word":"ماچوپیچو"},
+  {"id":"PAN-0025","cat":"فناوری و اختراعات","level":"متوسط","word":"هوش مصنوعی"},
+  {"id":"PAN-0026","cat":"فناوری و اختراعات","level":"سخت","word":"رایانش کوانتومی"},
+  {"id":"PAN-0027","cat":"خنده‌بازار","level":"متوسط","word":"پنگوئن دستپاچه"},
+  {"id":"PAN-0028","cat":"خنده‌بازار","level":"سخت","word":"اختاپوس دست‌وپاگم‌کرده"}
+];
 
-    <section class="scoreboard">
-      <div class="score-box">
-        <span>گروه الف</span>
-        <span class="score-val" id="scoreA">0</span>
-      </div>
-      <div class="score-box">
-        <span>گروه ب</span>
-        <span class="score-val" id="scoreB">0</span>
-      </div>
-    </section>
+const TITLES = {
+  ind: {
+    champ: ['فرمانروای پانتومیم امشب 👑','پادشاه سرزمین بی‌کلامان 👑','تاج‌دار میدان خنده 🏆','اسطوره صحنه امشب 🥇','سلطان بی‌چون‌وچرای دورهمی 🌟'],
+    tieChamp: ['فرمانروای مشترک پانتومیم 👑','قهرمانِ شریکِ تاج 🏆','دوپاره تاجِ امشب ✨'],
+    fastGuess: ['سلطان حدس‌های برق‌آسا ⚡','فیبر نوریِ جمع 🚀','موشک حدس‌زن ⚡','شهاب ثاقبِ کلمات 🌠','برقِ سه‌فازِ اتاق 💡','رعدِ لحظه صفر ⚡'],
+    topGuess: ['عقل کلِ جمع 🧠','مغز متفکر پشت پرده 🧠','کارآگاه مرموز کلمات 🕵️','پروفسور رمزگشایی 🔎','شکارچی کلمات فراری 🎯'],
+    bestAct: ['استاد اعظمِ بی‌کلامان 🎭','جادوگر اشاره‌های طلایی 🪄','پهلوان میدان اجرا 🎬','نابغه بی‌میکروفن 🎤','از کرامات شیخ ما این است! ✨'],
+    clutch: ['اعلی‌حضرتِ دقیقه نود ⏰','نجات‌دهنده ثانیه آخر ⏳','اینترنت ذغالیِ دوست‌داشتنی 🐢','معمارِ کامبکِ آخر شب 🔥'],
+    lowGuess: ['سلطان حدس‌زدن مناطق محروم 😂','آنتن‌دهی در حد زیرزمین سوم 📡','در جست‌وجوی آنتن 🛰️','تحلیلگرِ خاموشِ میدان 🤫'],
+    lowAct: ['هنرمندِ سبکِ ناشناخته 🎨','استاد آب در هاون کوبیدن 🫠','استاد مسلم حرکات موزونِ بی‌نتیجه 🤹','هنرمند سینمای تجربی 🎬'],
+    last: ['قهرمانِ اخلاق و استقامت 🏅','ستونِ روحیه دورهمی 🌈','مدعیِ اصلیِ دوره بعدی 😎','خوش‌قلب‌ترین رقیب امشب ❤️'],
+    general: ['ستاره خوش‌ذوق جمع ✨','ژنرال خنده‌های بی‌پایان 😂','پروفسور چشم و ابرو 🤨','مخترع زبان دست‌وپا 🤸','سلطان سوژه‌های غافلگیرکننده 🎉','تک‌خال پانتومیم 🃏','فرمانده انرژی مثبت 🌈']
+  },
+  team: {
+    champ: ['لشکر فاتحان بی‌کلام 🏆','تیم کهکشانیِ پانتومیم 👑','گردان قهرمان امشب 🥇','ارتش طلایی دورهمی ✨'],
+    tieChamp: ['فاتحان مشترک میدان 👑','دو تیمِ هم‌تاج 🏆'],
+    fast: ['گردان موشکی پانتومیم 🚀','تیم فیبر نوری ⚡','یگان واکنش سریع 💨','سپاه صاعقه ⚡'],
+    bestAct: ['یگان ویژه حدس و اجرا 🎯','گردان شکست‌ناپذیر 🦁','آکادمیِ حرکات طلایی 🎭','تیمِ هماهنگِ فوق‌سری 🤝'],
+    warn: ['کمیته مستقل کارت‌زردها 🟨','تیم پرهیجانِ داورپسند ⚠️','گردانِ لب‌زنِ غیرمجاز 😄'],
+    lowAct: ['ستاد ارتباطات ناموفق 🛰️','انجمن هنرمندان پیشرو 🎭','تیمِ رمزنگاریِ فوق‌سخت 🔐'],
+    last: ['لشکر مقاومِ تا آخرین ثانیه 🎖️','دارودسته خوش‌خنده‌ها 🌈','تیمِ امیدِ آینده 🌟'],
+    general: ['تیمِ پرانرژی امشب 🔥','کاروان خنده و اشاره 🎪','گروهِ تاکتیکیِ بی‌کلام 🧩','یگانِ شگفتی‌ساز 🎊']
+  }
+};
 
-    <section class="stage">
-      <div class="timer" id="timer">01:00</div>
-      <span class="cat-tag" id="currentCat">آماده</span>
-      <div class="word" id="currentWord">برای شروع «کلمه بعد» را بزنید</div>
-    </section>
+function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+function canonicalCat(value){
+  const raw=String(value??'').trim().replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s]+/g,' ');
+  if(raw==='اکت و موقعیت'||raw==='موقعیت های روزمره'||raw==='موقعیت های خنده دار و روزمره')return 'موقعیت‌های خنده‌دار و روزمره';
+  return CATS.find(c=>c.replace(/[‌\s]+/g,' ')===raw)||String(value??'').trim();
+}
+function dedupeBank(arr){
+  const out=[],seen=new Set();
+  for(const item of arr){
+    if(!item||typeof item.word!=='string')continue;
+    const cat=canonicalCat(item.cat);
+    if(!CATS.includes(cat)||!['متوسط','سخت'].includes(item.level))continue;
+    const word=item.word.trim().replace(/\s+/g,' ').slice(0,90);
+    if(!word)continue;
+    const key=word.toLocaleLowerCase('fa')+'|'+cat+'|'+item.level;
+    if(seen.has(key))continue;
+    seen.add(key);
+    out.push({id:String(item.id||'PAN-'+(out.length+1)),cat,level:item.level,word});
+  }
+  return out;
+}
 
-    <section class="actions">
-      <button class="btn btn-ok" id="correctBtn" type="button">✓ درست (گروه فعال)</button>
-      <button class="btn btn-skip" id="skipBtn" type="button">✕ رد کردن</button>
-    </section>
-  </main>
+let DEFAULT_BANK=dedupeBank(FALLBACK_BANK);
+let BANK=[...DEFAULT_BANK];
+const savedBase=read('pant_base_bank_v3',null);
+if(Array.isArray(savedBase)&&savedBase.length){
+  BANK=dedupeBank([...BANK,...savedBase]);
+}
+let custom=read('pant_custom',[]).map(w=>({...w,cat:canonicalCat(w.cat)}));
+let game=read('pant_game',null);
+let page=game?'resume':'home';
+let setup={mode:'individual',count:4,rounds:8,level:'متوسط',speed:true,names:[],rules:null};
+let tick=null;
 
-  <div class="backdrop" id="backdrop"></div>
-  <aside class="drawer" id="drawer">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong>بانک کلمات</strong>
-      <button class="btn" id="closeDrawer" type="button">✕</button>
+const el=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+
+const V4_KEY='pant_v4_state', V4_CONFIG='pant_v4_cloud';
+let v4=read(V4_KEY,{club:'باشگاه دورهمی',profiles:[],matches:[],updatedAt:0});
+let cloud=read(V4_CONFIG,{url:'',key:'',email:'',token:'',userId:''});
+let dbPromise=null,writeChain=Promise.resolve(),syncBusy=false;
+
+function openDB(){
+  if(!('indexedDB' in window))return Promise.resolve(null);
+  if(dbPromise)return dbPromise;
+  dbPromise=new Promise(resolve=>{
+    try{
+      let r=indexedDB.open('pantomime-v4',1);
+      r.onupgradeneeded=()=>{let d=r.result;if(!d.objectStoreNames.contains('data'))d.createObjectStore('data')};
+      r.onsuccess=()=>resolve(r.result);
+      r.onerror=()=>resolve(null);
+    }catch{resolve(null)}
+  });
+  return dbPromise;
+}
+async function dbPut(key,value){
+  const d=await openDB();if(!d)return;
+  return new Promise(resolve=>{
+    try{let t=d.transaction('data','readwrite');t.objectStore('data').put(value,key);t.oncomplete=()=>resolve();t.onerror=()=>resolve()}catch{resolve()}
+  });
+}
+async function dbGet(key){
+  const d=await openDB();if(!d)return null;
+  return new Promise(resolve=>{
+    try{let r=d.transaction('data').objectStore('data').get(key);r.onsuccess=()=>resolve(r.result??null);r.onerror=()=>resolve(null)}catch{resolve(null)}
+  });
+}
+function persistV4(){v4.updatedAt=Date.now();try{localStorage.setItem(V4_KEY,JSON.stringify(v4))}catch(e){console.warn(e)}writeChain=writeChain.then(()=>dbPut('state',v4))}
+function saveGameV4(){try{localStorage.setItem('pant_game',JSON.stringify(game))}catch(e){console.warn(e)}writeChain=writeChain.then(()=>dbPut('game',game))}
+function save(){saveGameV4()}
+function persistCustom(){localStorage.setItem('pant_custom',JSON.stringify(custom))}
+function allWords(){return [...BANK,...custom]}
+function btn(t,fn,cls=''){return `<button class="btn ${cls}" onclick="${fn}">${t}</button>`}
+function header(t,s=''){return `<h2>${t}</h2>${s?`<p>${s}</p>`:''}`}
+
+async function loadExternalWords(){
+  try{
+    const r=await fetch('./words.json',{cache:'no-cache'});
+    if(!r.ok)return;
+    const data=await r.json();
+    const arr=Array.isArray(data)?data:(Array.isArray(data.words)?data.words:[]);
+    if(arr.length){
+      DEFAULT_BANK=dedupeBank(arr);
+      BANK=Array.isArray(savedBase)&&savedBase.length?dedupeBank([...DEFAULT_BANK,...savedBase]):[...DEFAULT_BANK];
+      if(page==='home'||page==='bank')render();
+    }
+  }catch(e){}
+}
+
+function activeProfiles(){return v4.profiles.slice().sort((a,b)=>a.name.localeCompare(b.name,'fa'))}
+function getProfile(id){return v4.profiles.find(p=>p.id===id)}
+function getOrCreateProfile(name){let p=v4.profiles.find(p=>p.name===name);if(!p){p={id:uid(),name,photo:null,createdAt:Date.now()};v4.profiles.push(p);persistV4()}return p}
+function historyFor(profileId){return v4.matches.filter(m=>m.mode==='individual'&&m.players.some(p=>p.profileId===profileId)).map(m=>({match:m,player:m.players.find(p=>p.profileId===profileId)}))}
+function profileStats(id){
+  let h=historyFor(id),wins=0,guesses=0,acts=0,success=0,first=0,second=0,speed=0,guessTimes=[],scores=[];
+  for(let {match:m,player:p} of h){
+    let mx=Math.max(...m.players.map(x=>x.score));
+    if(p.score===mx&&m.players.filter(x=>x.score===mx).length===1)wins++;
+    guesses+=p.guesses||0;acts+=p.acts||0;success+=p.actSuccess||0;first+=p.first||0;second+=p.second||0;
+    speed+=(p.guessTimes||[]).filter(t=>t<=20).length;
+    guessTimes.push(...(p.guessTimes||[]));scores.push(p.score);
+  }
+  return {matches:h.length,wins,guesses,acts,success,first,second,speed,fast:guessTimes.length?Math.min(...guessTimes):null,avg:guessTimes.length?Math.round(guessTimes.reduce((a,b)=>a+b,0)/guessTimes.length):null,rate:acts?Math.round(success/acts*100):null,best:scores.length?Math.max(...scores):null};
+}
+function archiveMatch(){
+  if(!game||game.mode!=='individual'||game.round<game.rounds)return;
+  if(!game.matchId)game.matchId=uid();
+  if(v4.matches.some(m=>m.id===game.matchId))return;
+  v4.matches.push({
+    id:game.matchId,mode:game.mode,completedAt:Date.now(),rounds:game.rounds,
+    players:game.players.map(p=>({profileId:p.profileId,name:p.name,score:p.score,acts:p.acts,actSuccess:p.actSuccess,first:p.first,second:p.second,guesses:p.guesses,guessTimes:p.guessTimes,actTimes:p.actTimes,speedPoints:p.speedPoints}))
+  });
+  persistV4();
+}
+
+const RULE_DEFAULT={
+  individual:{medium1:90,medium2:75,hard1:120,hard2:105,actorFirst:1,actorSecond:0,guesser:2,fail:-1,quickSeconds:20,quickBonus:1},
+  team:{medium:90,hard:120,mediumPoints:3,hardPoints:5,bonus1Seconds:20,bonus2Seconds:40,bonus1:2,bonus2:1,warningEvery:2,warningPenalty:-1}
+};
+function rulesFor(mode){let r=read('pant_rules_v5',{});return {...RULE_DEFAULT[mode],...(r[mode]||{})}}
+function saveRules(){
+  let mode=setup.mode,r=rulesFor(mode);
+  document.querySelectorAll('[data-rule]').forEach(e=>{
+    let n=Number(e.value);
+    if(Number.isFinite(n)&&n>=Number(e.min||-1000)&&n<=Number(e.max||10000))r[e.dataset.rule]=n;
+  });
+  let all=read('pant_rules_v5',{});all[mode]=r;
+  localStorage.setItem('pant_rules_v5',JSON.stringify(all));
+  setup.rules=r;alert('قوانین ذخیره شدند؛ این مسابقه با همین تنظیمات شروع می‌شود.');render();
+}
+function resetRules(){
+  if(!confirm('قوانین این حالت به پیش‌فرض بازگردند؟'))return;
+  let all=read('pant_rules_v5',{});delete all[setup.mode];
+  localStorage.setItem('pant_rules_v5',JSON.stringify(all));
+  setup.rules=rulesFor(setup.mode);render();
+}
+function rulesMarkup(){
+  let mode=setup.mode,r=rulesFor(mode);
+  let defs=mode==='individual'
+    ?[['medium1','تلاش اول متوسط (ثانیه)',10,600],['medium2','تلاش دوم متوسط (ثانیه)',10,600],['hard1','تلاش اول سخت (ثانیه)',10,600],['hard2','تلاش دوم سخت (ثانیه)',10,600],['actorFirst','امتیاز اجراکننده (تلاش اول)',-20,30],['actorSecond','امتیاز اجراکننده (تلاش دوم)',-20,30],['guesser','امتیاز حدس‌زننده',-20,30],['fail','جریمه شکست دو تلاش',-20,30],['quickSeconds','آستانه پاداش سرعت (ثانیه)',1,300],['quickBonus','پاداش سرعت اجراکننده',0,30]]
+    :[['medium','زمان متوسط (ثانیه)',10,600],['hard','زمان سخت (ثانیه)',10,600],['mediumPoints','امتیاز موفقیت متوسط',0,30],['hardPoints','امتیاز موفقیت سخت',0,30],['bonus1Seconds','پایان بازه سرعت اول (ثانیه)',1,300],['bonus2Seconds','پایان بازه سرعت دوم (ثانیه)',1,300],['bonus1','پاداش بازه اول',0,30],['bonus2','پاداش بازه دوم',0,30],['warningEvery','تعداد اخطار برای جریمه',1,20],['warningPenalty','امتیاز جریمه اخطار',-20,0]];
+  return `<details class="panel rules-panel"><summary>⚙️ تنظیم زمان‌ها و امتیازها (اختیاری)</summary><p class="muted">مقادیر مخصوص همین حالت بازی هستند و برای مسابقات بعدی حفظ می‌شوند.</p><div class="grid2">${defs.map(([k,l,min,max])=>`<div class="field"><label>${l}</label><input type="number" data-rule="${k}" min="${min}" max="${max}" value="${r[k]}"></div>`).join('')}</div><div class="grid2">${btn('💾 ذخیره قوانین','saveRules()','green')}${btn('↩ پیش‌فرض','resetRules()','alt')}</div></details>`;
+}
+
+function render(){
+  clearInterval(tick);tick=null;
+  document.getElementById('homeBtn').onclick=()=>{
+    if(game&&page!=='home'&&page!=='results'&&!confirm('به صفحه اصلی برویم؟ مسابقه ذخیره می‌ماند.'))return;
+    page='home';render();
+  };
+  if(page==='home')home();
+  else if(page==='resume')resume();
+  else if(page==='setup')setupPage();
+  else if(page==='names')namesPage();
+  else if(page==='select')selectPage();
+  else if(page==='reveal')revealPage();
+  else if(page==='play')playPage();
+  else if(page==='guesser')guesserPage();
+  else if(page==='between')betweenPage();
+  else if(page==='results')resultsPage();
+  else if(page==='bank')bankPage();
+  else if(page==='profiles')profilesPage();
+  else if(page==='profile')profilePage();
+  else if(page==='cloud')cloudPageRender();
+  else if(page==='drive')drivePageRender();
+  else home();
+}
+
+function home(){
+  el.innerHTML=`
+    <div class="hero"><div class="logo">🎭</div><h1>پانتومیم!</h1><p>بازی، خنده، رقابت و کلی خاطره ✨</p></div>
+    ${game?`<button class="option green" onclick="page='resume';render()"><span><strong>▶ ادامه مسابقه ذخیره‌شده</strong><small>از همان جایی که بودید</small></span><span class="emoji">🎯</span></button>`:''}
+    <button class="option purple" onclick="startSetup('individual')"><span><strong>بازی زنجیره‌ای</strong><small>رقابت انفرادی، نوبت‌های چرخشی</small></span><span class="emoji">🔗</span></button>
+    <button class="option orange" onclick="startSetup('team')"><span><strong>بازی گروهی</strong><small>تیم‌سازی، انتخاب دسته + امتیاز</small></span><span class="emoji">🏆</span></button>
+    <button class="option purple" onclick="page='profiles';render()"><span><strong>👥 بازیکنان دورهمی</strong><small>پروفایل و عکس ثابت بازیکنان</small></span><span class="emoji">👑</span></button>
+    <button class="option dark" onclick="page='bank';render()"><span><strong>بانک کلمات من</strong><small>${custom.length} کلمه شخصی + ${BANK.length} کلمه اصلی</small></span><span class="emoji">📚</span></button>
+    <button class="option green" onclick="page='drive';render()"><span><strong>💾 پشتیبان‌گیری و ذخیره</strong><small>خروجی/ورودی JSON و گوگل درایو</small></span><span class="emoji">☁️</span></button>`;
+}
+
+function resume(){
+  el.innerHTML=`${header('مسابقه ذخیره‌شده','می‌توانید ادامه دهید یا یک مسابقه تازه شروع کنید.')}
+    <div class="panel"><b>${game.mode==='individual'?'زنجیره‌ای':'گروهی'}</b>
+    <p>${game.players.map(x=>esc(x.name)).join(' • ')}</p>
+    <p>نوبت ${game.round+1} از ${game.rounds}</p>
+    ${btn('ادامه بازی','resumeGame()','full')}<br><br>
+    ${btn('پایان و مشاهده نتایج','finish()','alt full')}<br><br>
+    ${btn('حذف مسابقه و شروع دوباره','discard()','red full')}</div>`;
+}
+function discard(){if(confirm('مسابقه فعلی حذف شود؟')){game=null;localStorage.removeItem('pant_game');page='home';render()}}
+function resumeGame(){if(game.phase==='play'){game.phase='reveal';game.started=false}page=game.phase||'select';render()}
+
+function startSetup(mode){setup={mode,count:mode==='team'?2:4,rounds:8,level:'متوسط',speed:true,names:[],rules:rulesFor(mode)};page='setup';render()}
+function setupPage(){
+  el.innerHTML=`${header('تنظیمات مسابقه',setup.mode==='individual'?'🔗 حالت انفرادی – زنجیره‌ای':'🏆 حالت رقابت گروهی')}
+    <div class="panel">
+      <div class="field"><label>تعداد ${setup.mode==='team'?'تیم‌ها':'بازیکنان'}</label><input id="count" type="number" min="2" max="12" value="${setup.count}"></div>
+      <div class="field"><label>تعداد نوبت‌های کل مسابقه</label><input id="rounds" type="number" min="1" max="300" value="${setup.rounds}"></div>
+      ${setup.mode==='individual'?`<div class="field"><label>سطح سختی ثابت کل مسابقه</label><select id="level"><option>متوسط</option><option>سخت</option></select></div>`:''}
+      <label class="toggle"><input id="speed" type="checkbox" ${setup.speed?'checked':''}><span><b>⚡ امتیاز سرعت فعال باشد</b><br><small>با برداشتن تیک، امتیازدهی کلاسیک می‌شود</small></span></label>
+      <p class="tiny">تایمرها حتی در حالت کلاسیک فعال می‌مانند.</p>
+      ${rulesMarkup()}
+      ${btn('مرحله بعد: ثبت نام‌ها','nextNames()','full')}
+    </div>`;
+  if(setup.mode==='individual')document.getElementById('level').value=setup.level;
+}
+function nextNames(){
+  setup.count=Math.max(2,Math.min(12,Number(document.getElementById('count').value)||2));
+  setup.rounds=Math.max(1,Math.min(300,Number(document.getElementById('rounds').value)||8));
+  setup.speed=document.getElementById('speed').checked;
+  setup.rules=rulesFor(setup.mode);
+  if(setup.mode==='individual')setup.level=document.getElementById('level').value;
+  page='names';render();
+}
+function namesPage(){
+  el.innerHTML=`${header('اسم‌ها رو وارد کن 😎','بعد از انتخاب تعداد، نام هر شرکت‌کننده را ثبت کنید.')}
+    <div class="panel">
+      ${Array.from({length:setup.count},(_,i)=>`<div class="field"><label>${setup.mode==='team'?'تیم':'بازیکن'} ${i+1}</label><input class="playerName" list="savedPlayers" value="${esc(setup.names[i]||'')}" placeholder="${setup.mode==='team'?'نام تیم':'نام بازیکن'} ${i+1}" maxlength="28"></div>`).join('')}
+      <datalist id="savedPlayers">${setup.mode==='individual'?activeProfiles().map(p=>`<option value="${esc(p.name)}"></option>`).join(''):''}</datalist>
+      ${btn('شروع مسابقه 🎉','createGame()','green full')}<br><br>
+      ${btn('بازگشت','page="setup";render()','alt full')}
+    </div>`;
+}
+function createGame(){
+  const names=[...document.querySelectorAll('.playerName')].map((e,i)=>e.value.trim()||`${setup.mode==='team'?'تیم':'بازیکن'} ${i+1}`);
+  if(new Set(names).size!==names.length)return alert('نام‌ها باید متفاوت باشند.');
+  setup.names=names;
+  if(game&&!confirm('مسابقه قبلی با مسابقه جدید جایگزین شود؟'))return;
+  game={
+    matchId:uid(),mode:setup.mode,rounds:setup.rounds,level:setup.level,speed:setup.speed,
+    round:0,actor:Math.floor(Math.random()*names.length),rules:{...setup.rules},attempt:1,
+    phase:'select',used:[],catPicks:{},
+    players:names.map((name,i)=>({
+      id:i,profileId:setup.mode==='individual'?getOrCreateProfile(name).id:null,name,score:0,
+      usedCats:[],teamChoices:[],photo:setup.mode==='individual'?getOrCreateProfile(name).photo:null,
+      acts:0,actSuccess:0,first:0,second:0,guesses:0,guessTimes:[],actTimes:[],
+      failures:0,speedPoints:0,warnings:0,warningPenalties:0,history:[]
+    })),
+    events:[],started:false
+  };
+  save();page='select';render();
+}
+function current(){return game.players[game.actor]}
+function selectPage(){
+  if(game.round>=game.rounds)return finish();
+  const p=current();
+  if(game.mode==='individual'){
+    let rem=CATS.filter(c=>!p.usedCats.includes(c));
+    if(rem.length<=2){p.usedCats=[];save()}
+  }
+  const r=game.rules||RULE_DEFAULT.team;
+  const catMarkup=CATS.map((cat,i)=>{
+    let med=game.mode==='individual'?p.usedCats.includes(cat):p.teamChoices.includes(cat+'|متوسط');
+    let hard=game.mode==='individual'?med:p.teamChoices.includes(cat+'|سخت');
+    return `<div class="category"><span>${ICONS[i]} <strong>${esc(cat)}</strong></span><span class="row">${
+      game.mode==='individual'
+        ?`<button ${med?'disabled':''} onclick="choose(${i},'${game.level}')">انتخاب</button>`
+        :`<button ${med?'disabled':''} onclick="choose(${i},'متوسط')">${r.mediumPoints}</button><button class="hard" ${hard?'disabled':''} onclick="choose(${i},'سخت')">${r.hardPoints}</button>`
+    }</span></div>`;
+  }).join('');
+  el.innerHTML=`<div class="row"><span class="tag">نوبت ${game.round+1} از ${game.rounds}</span><span class="tag">${game.mode==='individual'?'تلاش '+game.attempt:'گروهی'}</span></div>
+    ${header('نوبت '+esc(p.name)+' 🎭',game.mode==='individual'?'یک دسته انتخاب کن؛ سطح: '+game.level:'از هر دسته یک بار متوسط و یک بار سخت برای هر تیم')}
+    <div class="panel"><h3>دسته‌بندی‌ها</h3>${catMarkup}<p class="tiny">انتخاب‌های غیرفعال قبلاً برای همین ${game.mode==='individual'?'بازیکن':'تیم'} استفاده شده‌اند.</p></div>
+    ${btn('📊 امتیازها','showScores()','alt full')}<br><br>${btn('پایان زودهنگام','finish()','alt full')}`;
+}
+function choose(i,level){
+  const p=current(),cat=CATS[i];
+  if(game.mode==='individual'){if(p.usedCats.includes(cat))return;p.usedCats.push(cat)}
+  else{if(p.teamChoices.includes(cat+'|'+level))return;p.teamChoices.push(cat+'|'+level)}
+  let options=allWords().filter(w=>canonicalCat(w.cat)===cat&&w.level===level&&!game.used.includes(w.word));
+  if(!options.length){
+    alert('کلمات این دسته و سطح تمام شده‌اند؛ دسته دیگری انتخاب کنید.');
+    if(game.mode==='individual')p.usedCats=p.usedCats.filter(x=>x!==cat);
+    else p.teamChoices=p.teamChoices.filter(x=>x!==cat+'|'+level);
+    return;
+  }
+  let w=options[Math.floor(Math.random()*options.length)];
+  game.used.push(w.word);
+  game.catPicks=game.catPicks||{};
+  game.catPicks[cat]=(game.catPicks[cat]||0)+1;
+  game.selected={word:w.word,cat,level};game.started=false;game.turnWarnings=0;game.phase='reveal';
+  save();page='reveal';render();
+}
+function revealPage(){
+  const p=current(),w=game.selected;
+  el.innerHTML=`<div class="row"><span class="tag">${esc(p.name)}</span><span class="tag">${esc(w.level)} • ${esc(w.cat)}</span></div>
+    <div class="panel" style="margin-top:20px;text-align:center"><h2>🤫 فقط اجراکننده ببیند!</h2><p>گوشی را طوری بگیر که بقیه کلمه را نبینند.</p>
+    <div class="word" id="secret">🔒 کلمه مخفی است</div><br>
+    ${btn('👁 نمایش کلمه','document.getElementById("secret").textContent=game.selected.word','alt full')}<br><br>
+    ${btn('▶ شروع زمان‌سنج','beginRound()','green full')}</div>`;
+}
+function beginRound(){
+  game.phase='play';game.started=true;
+  let r=game.rules||RULE_DEFAULT[game.mode];
+  game.duration=game.mode==='team'
+    ?(game.selected.level==='متوسط'?r.medium:r.hard)
+    :(game.level==='متوسط'?(game.attempt===2?r.medium2:r.medium1):(game.attempt===2?r.hard2:r.hard1));
+  game.elapsed=0;game.turnWarnings=0;game.endAt=Date.now()+game.duration*1000;
+  save();page='play';render();
+}
+function elapsed(){return Math.min(game.duration,Math.max(0,game.duration-Math.ceil((game.endAt-Date.now())/1000)))}
+function playPage(){
+  const p=current(),r=game.rules||RULE_DEFAULT.team;
+  el.innerHTML=`<div class="row"><span class="tag">${esc(p.name)}</span><span class="tag">${game.mode==='individual'?'تلاش '+game.attempt:esc(game.selected.level)}</span></div>
+    <div class="panel" style="text-align:center"><p>🎭 ${esc(game.selected.cat)}</p>
+      <div class="word">${esc(game.selected.word)}</div>
+      <div class="timer" id="clock">${game.duration}</div><p class="muted">ثانیه باقی‌مانده</p>
+      <div class="grid2">${btn('✅ حدس صحیح','correct()','green')}${btn('❌ حدس نزدند','wrong()','red')}</div>
+      ${game.mode==='team'?`<div class="referee-box"><div class="row"><b>🟨 اخطارهای این اجرا</b><span class="warning-counter" id="turnWarn">${game.turnWarnings||0} از ۲</span></div>
+        <p class="tiny">لب‌زدن یا خطای اجرا؛ هر ${r.warningEvery} اخطار تجمعی، ${r.warningPenalty} امتیاز. دو اخطار در همین اجرا: پایان فوری اجرا.</p>
+        <p class="tiny">مجموع اخطارهای تیم: <b id="totalWarn">${p.warnings||0}</b></p>
+        ${btn('🟨 ثبت خطا توسط داور','registerWarning()','warning-btn full')}</div>`:''}
+      <p class="tiny">با ثبت نتیجه، زمان‌سنج فوراً متوقف می‌شود.</p>
+    </div>`;
+  const update=()=>{
+    let rem=Math.max(0,Math.ceil((game.endAt-Date.now())/1000)),c=document.getElementById('clock');
+    if(c){c.textContent=rem;c.classList.toggle('warning',rem<=15)}
+    if(rem<=0){clearInterval(tick);tick=null;wrong(true)}
+  };
+  update();tick=setInterval(update,250);
+}
+function registerWarning(){
+  if(!game||game.mode!=='team'||game.phase!=='play')return;
+  const p=current(),r=game.rules||RULE_DEFAULT.team;
+  p.warnings=(p.warnings||0)+1;game.turnWarnings=(game.turnWarnings||0)+1;p.warningPenalties=p.warningPenalties||0;
+  const penalize=p.warnings%r.warningEvery===0;
+  const penVal=penalize?r.warningPenalty:0;
+  if(penalize){p.score+=r.warningPenalty;p.warningPenalties+=Math.abs(r.warningPenalty)}
+  const time=elapsed();
+  p.history.push({type:'warning',time,word:game.selected.word,turnWarnings:game.turnWarnings,penalty:penVal});
+  game.events.push({player:p.id,type:'warning',time,penalty:penVal});
+  save();
+  if(game.turnWarnings>=2){
+    const e=freeze();p.acts++;p.failures++;
+    p.history.push({type:'act',success:false,time:e,word:game.selected.word,points:0,reason:'two-warnings'});
+    game.events.push({player:p.id,type:'act',success:false,time:e,reason:'two-warnings'});
+    completeTurn(`🟨 دو اخطار در یک اجرا! نوبت ${p.name} تمام شد${penalize?`؛ ${Math.abs(r.warningPenalty)} امتیاز کسر شد.`:'.'}`);
+    return;
+  }
+  const counter=document.getElementById('turnWarn');if(counter)counter.textContent=game.turnWarnings+' از ۲';
+  const total=document.getElementById('totalWarn');if(total)total.textContent=p.warnings;
+  if(penalize)alert(`🟨 اخطار تجمعی شماره ${p.warnings} تیم! ${Math.abs(r.warningPenalty)} امتیاز کسر شد.`);
+}
+function freeze(){if(tick){clearInterval(tick);tick=null}let e=elapsed();game.elapsed=e;game.started=false;return e}
+function correct(){
+  if(game.phase!=='play')return;
+  const e=freeze();
+  if(game.mode==='individual'){game.pendingElapsed=e;game.phase='guesser';page='guesser';save();render()}
+  else{
+    let p=current(),r=game.rules||RULE_DEFAULT.team;
+    let bonus=game.speed?(e<=r.bonus1Seconds?r.bonus1:e<=r.bonus2Seconds?r.bonus2:0):0;
+    let base=game.selected.level==='متوسط'?r.mediumPoints:r.hardPoints;
+    p.score+=base+bonus;p.speedPoints+=bonus;p.acts++;p.actSuccess++;p.actTimes.push(e);
+    p.history.push({type:'act',success:true,time:e,word:game.selected.word,level:game.selected.level,points:base+bonus});
+    game.events.push({player:p.id,type:'act',success:true,time:e,level:game.selected.level,points:base+bonus});
+    completeTurn(`🎉 ${p.name} موفق شد! +${base+bonus} امتیاز`);
+  }
+}
+function guesserPage(){
+  let p=current(),r=game.rules||RULE_DEFAULT.individual;
+  el.innerHTML=`${header('چه کسی درست حدس زد؟ 🎯','زمان ثبت شد: '+game.pendingElapsed+' ثانیه')}
+    <div class="panel"><p>اجراکننده: <b>${esc(p.name)}</b></p>
+    ${game.players.filter(x=>x.id!==p.id).map(x=>`<button class="option purple" onclick="assignGuesser(${x.id})"><span><strong>${esc(x.name)}</strong></span><span>+${r.guesser}</span></button>`).join('')}
+    <p class="tiny">حدس‌زننده بعدی اجرا می‌کند.</p></div>`;
+}
+function assignGuesser(id){
+  const p=current(),g=game.players.find(x=>x.id===id),e=game.pendingElapsed,r=game.rules||RULE_DEFAULT.individual;
+  const bonus=game.speed&&game.attempt===1&&e<=r.quickSeconds?r.quickBonus:0;
+  const actorPoints=(game.attempt===1?r.actorFirst:r.actorSecond)+bonus;
+  p.score+=actorPoints;p.speedPoints+=bonus;p.acts++;p.actSuccess++;p.actTimes.push(e);
+  if(game.attempt===1)p.first++;else p.second++;
+  p.history.push({type:'act',success:true,time:e,word:game.selected.word,level:game.selected.level,points:actorPoints});
+  g.score+=r.guesser;g.guesses++;g.guessTimes.push(e);
+  g.history.push({type:'guess',time:e,word:game.selected.word,points:r.guesser});
+  game.events.push({player:p.id,type:'act',success:true,time:e,attempt:game.attempt,points:actorPoints},{player:id,type:'guess',time:e,points:r.guesser});
+  game.actor=id;
+  completeTurn(`🎉 ${g.name} حدس زد! +${r.guesser} امتیاز؛ ${p.name}: ${actorPoints>=0?'+':''}${actorPoints}`);
+}
+function wrong(timeout=false){
+  if(game.phase!=='play')return;
+  const e=freeze(),p=current();
+  if(game.mode==='individual'&&game.attempt===1){
+    p.history.push({type:'attemptFail',time:e,word:game.selected.word});
+    game.attempt=2;game.phase='select';save();page='select';render();return;
+  }
+  const failPts=game.mode==='individual'?(game.rules||RULE_DEFAULT.individual).fail:0;
+  p.acts++;p.failures++;
+  p.history.push({type:'act',success:false,time:e,word:game.selected.word,points:failPts});
+  game.events.push({player:p.id,type:'act',success:false,time:e,points:failPts});
+  if(game.mode==='individual'){
+    p.score+=failPts;
+    let others=game.players.filter(x=>x.id!==p.id);
+    game.actor=others[Math.floor(Math.random()*others.length)].id;
+  }
+  completeTurn(timeout?'⏰ زمان تمام شد!':game.mode==='individual'?'😅 این دور بدون حدس صحیح تمام شد.':'این بار حدس صحیح ثبت نشد.');
+}
+function completeTurn(message){game.round++;game.attempt=1;game.phase='between';game.lastMessage=message;save();page='between';render()}
+function betweenPage(){
+  let done=game.round>=game.rounds;
+  el.innerHTML=`<div class="hero"><div class="logo">${done?'🏆':'🎉'}</div><h2>${esc(game.lastMessage)}</h2><p>${done?'مسابقه تمام شد!':'آماده نوبت بعدی؟'}</p></div>
+    <div class="panel"><h3>جدول امتیازها</h3>${[...game.players].sort((a,b)=>b.score-a.score).map((x,i)=>`<div class="score"><span>${i+1}. ${esc(x.name)}</span><b>${x.score} امتیاز</b></div>`).join('')}</div>
+    ${btn(done?'🏆 نمایش کارت‌ها و نتایج':'▶ نوبت بعدی',done?'finish()':'nextTurn()','full')}<br><br>${btn('ویرایش امتیازها','editScores()','alt full')}`;
+}
+function nextTurn(){if(game.mode==='team')game.actor=(game.actor+1)%game.players.length;game.phase='select';save();page='select';render()}
+function showScores(){alert(game.players.map(p=>p.name+': '+p.score).join('\n'))}
+function editScores(){
+  const pwd=prompt('برای تأیید مسئول بازی، عبارت «تایید» را وارد کنید:');if(pwd!=='تایید')return;
+  for(const p of game.players){let v=prompt('امتیاز اصلاح‌شده '+p.name,p.score);if(v!==null&&Number.isFinite(Number(v)))p.score=Number(v)}
+  save();render();
+}
+function finish(){if(!game)return;game.phase='results';archiveMatch();save();page='results';render()}
+
+function stats(p){
+  let a=p.acts||0,rate=a?Math.round((p.actSuccess||0)/a*100):0;
+  let gt=p.guessTimes||[],at=p.actTimes||[];
+  let avg=gt.length?Math.round(gt.reduce((x,y)=>x+y,0)/gt.length):null;
+  let fast=gt.length?Math.min(...gt):null;
+  let actAvg=at.length?Math.round(at.reduce((x,y)=>x+y,0)/at.length):null;
+  let actFast=at.length?Math.min(...at):null;
+  return {rate,avg,fast,actAvg,actFast};
+}
+function rankedPlayers(){return [...game.players].sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'fa'))}
+function pickTitle(pool,p,i){
+  const seed=String(p.name).split('').reduce((a,c)=>a*31+c.charCodeAt(0),7)+i*19+(p.acts||0)*13+(p.guesses||0)*17+(p.score||0)*23+(game.round||0)*11;
+  return pool[Math.abs(seed)%pool.length];
+}
+function titlePair(p,i){
+  const ranked=rankedPlayers(),max=ranked[0].score,min=ranked[ranked.length-1].score;
+  const tiedTop=game.players.filter(q=>q.score===max).length>1;
+  const st=stats(p),pool=game.mode==='team'?TITLES.team:TITLES.ind;
+  let main=pickTitle(pool.general,p,i),sub='';
+  if(game.mode==='team'){
+    if(p.score===max)main=pickTitle(tiedTop?pool.tieChamp:pool.champ,p,i);
+    else if((p.warnings||0)>=2)main=pickTitle(pool.warn,p,i);
+    else if((p.speedPoints||0)>=2)main=pickTitle(pool.fast,p,i);
+    else if((p.actSuccess||0)>=2&&st.rate>=70)main=pickTitle(pool.bestAct,p,i);
+    else if((p.acts||0)>=2&&(p.actSuccess||0)===0)main=pickTitle(pool.lowAct,p,i);
+    else if(p.score===min&&max!==min)main=pickTitle(pool.last,p,i);
+    sub=(p.speedPoints||0)>=2?'سرعت عالی تیمی':(p.warnings||0)>=2?'پرهیجان‌ترین تیم داور':(p.actSuccess||0)>0?'هماهنگی بی‌کلام':'روحیه تیمی بالا';
+  }else{
+    if(p.score===max)main=pickTitle(tiedTop?pool.tieChamp:pool.champ,p,i);
+    else if((p.guesses||0)>=3&&st.avg!==null&&st.avg<=20)main=pickTitle(pool.fastGuess,p,i);
+    else if((p.guesses||0)>=3)main=pickTitle(pool.topGuess,p,i);
+    else if((p.actSuccess||0)>=2&&st.rate>=75)main=pickTitle(pool.bestAct,p,i);
+    else if((p.actTimes||[]).some(t=>t>=70)||(p.guessTimes||[]).some(t=>t>=70))main=pickTitle(pool.clutch,p,i);
+    else if((p.acts||0)>=2&&(p.actSuccess||0)===0)main=pickTitle(pool.lowAct,p,i);
+    else if((p.guesses||0)===0&&game.round>=3)main=pickTitle(pool.lowGuess,p,i);
+    else if(p.score===min&&max!==min)main=pickTitle(pool.last,p,i);
+    if((p.guesses||0)>=2&&(p.actSuccess||0)===0&&(p.acts||0)>=1)sub=pickTitle(pool.lowAct,p,i+3);
+    else if((p.actSuccess||0)>=2&&(p.guesses||0)===0)sub=pickTitle(pool.lowGuess,p,i+3);
+    else if(st.fast!==null&&st.fast<=20)sub='سریع‌ترین حدس: '+st.fast+' ثانیه';
+    else sub='امتیاز سرعت: '+(p.speedPoints||0);
+  }
+  return {main,sub};
+}
+function commentary(p){
+  const s=stats(p);
+  if(game.mode==='team'){
+    if((p.warnings||0)>=2)return `تیم ${p.name} با ${p.warnings} اخطار و ${p.actSuccess} اجرای موفق، هیجان مسابقه را تا آخرین ثانیه حفظ کرد!`;
+    if(p.actSuccess>=2)return `تیم ${p.name} با ${p.actSuccess} اجرای موفق (${s.rate}٪)، هماهنگی تیمی را به نمایش گذاشت!`;
+    return `تیم ${p.name} با شور و انرژی در میدان حاضر شد؛ کارشناسان هنوز مشغول رمزگشایی از تاکتیک‌هایشان هستند! 😄`;
+  }
+  if(p.guesses>=3)return `${p.name} با ${p.guesses} حدس صحیح، حسابی درخشید! کارشناسان هنوز مشغول تحلیل سرعت پردازش این مغز هستند.`;
+  if(p.acts>=2&&s.rate>=75)return `${p.name} با ${s.rate} درصد اجرای موفق، بدون یک کلمه حرف زدن همه را به وجد آورد!`;
+  if(p.acts>=2&&p.actSuccess===0)return `${p.name} سبک تازه‌ای در هنر بی‌کلام ابداع کرد؛ منتظریم دنیا قدرش را بداند! 😄`;
+  return `${p.name} با انرژی و حضورش، سهم خودش را در خنده‌های این مسابقه ثبت کرد!`;
+}
+function matchRecordsHTML(){
+  const recs=[];
+  const allGuess=game.players.flatMap(p=>(p.guessTimes||[]).map(t=>({name:p.name,t})));
+  if(allGuess.length){const best=allGuess.sort((a,b)=>a.t-b.t)[0];recs.push(['⚡ سریع‌ترین حدس مسابقه',`${best.name} (${best.t} ثانیه)`])}
+  const allAct=game.players.flatMap(p=>(p.actTimes||[]).map(t=>({name:p.name,t})));
+  if(allAct.length){const longest=allAct.sort((a,b)=>b.t-a.t)[0];recs.push(['⏳ طولانی‌ترین اجرای موفق',`${longest.name} (${longest.t} ثانیه)`])}
+  const maxTurn=game.events.filter(e=>e.type==='act'&&typeof e.points==='number').sort((a,b)=>b.points-a.points)[0];
+  if(maxTurn){const pl=game.players.find(p=>p.id===maxTurn.player);if(pl)recs.push(['🔥 بیشترین امتیاز یک نوبت',`${pl.name} (${maxTurn.points} امتیاز)`])}
+  const catEntries=Object.entries(game.catPicks||{}).sort((a,b)=>b[1]-a[1]);
+  if(catEntries.length)recs.push(['🎯 پرطرفدارترین دسته‌بندی',`${catEntries[0][0]} (${catEntries[0][1]} بار)`]);
+  if(game.mode==='team'){
+    const wTeam=[...game.players].sort((a,b)=>(b.warnings||0)-(a.warnings||0))[0];
+    if(wTeam&&(wTeam.warnings||0)>0)recs.push(['🟨 رکورد اخطار داوری',`${wTeam.name} (${wTeam.warnings} اخطار)`]);
+  }
+  if(!recs.length)return '';
+  return `<div class="panel"><h3>📈 رکوردهای این مسابقه</h3>${recs.map(([k,v])=>`<div class="record-row"><span>${k}</span><b>${esc(v)}</b></div>`).join('')}</div>`;
+}
+function cardStat(p){
+  const s=stats(p);
+  if(game.mode==='team')return [['🏆',p.score,'امتیاز'],['✅',p.actSuccess||0,'اجرای موفق'],['🎬',p.acts||0,'کل اجرا'],['⚡',p.speedPoints||0,'پاداش سرعت'],['🟨',p.warnings||0,'اخطار داور'],['✨',s.rate+'٪','موفقیت اجرا']];
+  return [['🏆',p.score,'امتیاز'],['🎯',p.guesses||0,'حدس صحیح'],['🎬',p.acts||0,'اجرا'],['⏱',s.avg===null?'—':s.avg+'ث','میانگین حدس'],['⚡',s.fast===null?'—':s.fast+'ث','سریع‌ترین حدس'],['✨',s.rate+'٪','موفقیت اجرا']];
+}
+function playerByRank(i){return rankedPlayers()[i]}
+function photoPromptByRank(i){photoPrompt(playerByRank(i).id)}
+function exportCardByRank(i){exportCard(playerByRank(i).id)}
+function shareCardByRank(i){shareCard(playerByRank(i).id)}
+function resultCardHTML(p,i){
+  const ranked=rankedPlayers(),isChamp=p.score===ranked[0].score;
+  const {main,sub}=titlePair(p,i);
+  const emoji=['👑','😎','🤩','🥳','🤹'][i%5];
+  const photo=p.photo?`<img alt="عکس بازیکن" src="${esc(p.photo)}">`:`<span class="fallback">${emoji}</span>`;
+  return `<section class="party-card-wrap">
+    <div class="party-card">
+      <div class="party-avatar">${isChamp?'<span class="party-crown">👑</span>':''}${photo}</div>
+      <h3>${esc(p.name)}</h3>
+      <div class="party-title">${esc(main)}</div>
+      <span class="party-sub">${esc(sub)}</span>
+      <div class="party-stats">${cardStat(p).map(([e,v,k])=>`<div class="party-stat"><b>${e} ${v}</b><small>${k}</small></div>`).join('')}</div>
+      <div class="party-quote">🎙 ${esc(commentary(p))}</div>
     </div>
-    <div class="word-list" id="wordList"></div>
-  </aside>
+    <div class="party-card-actions">
+      <button onclick="photoPromptByRank(${i})">📷 عکس</button>
+      <button onclick="exportCardByRank(${i})">💾 ذخیره کارت</button>
+      <button onclick="shareCardByRank(${i})">📤 اشتراک‌گذاری</button>
+    </div>
+  </section>`;
+}
+function resultsPage(){
+  const ranked=rankedPlayers(),max=ranked[0].score,tied=ranked.filter(p=>p.score===max).length>1;
+  el.innerHTML=`
+    <div class="hero"><div class="logo">🎊</div><h1>چه دورهمی معرکه‌ای!</h1>
+      <p>${tied?'قهرمان‌های مشترک: '+ranked.filter(p=>p.score===max).map(p=>esc(p.name)).join(' و '):'قهرمان امشب: '+esc(ranked[0].name)} • ${max} امتیاز</p>
+    </div>
+    <div class="panel"><h3>🏆 جدول امتیازات</h3>${ranked.map((p,i)=>`<div class="score"><span>${i===0?'🥇':i===1?'🥈':i===2?'🥉':'⭐'} ${esc(p.name)}</span><b>${p.score} امتیاز</b></div>`).join('')}</div>
+    ${matchRecordsHTML()}
+    <h2>🎭 کارت‌های بامزه ${game.mode==='team'?'تیم‌ها':'بازیکنان'}</h2>
+    <p class="muted">کارت‌ها از بیشترین امتیاز به کمترین مرتب شده‌اند؛ لقب‌ها ویژه همین مسابقه‌اند.</p>
+    ${ranked.map((p,i)=>resultCardHTML(p,i)).join('')}
+    ${game.mode==='individual'&&tied?'<div class="notice">امتیاز نفرات اول برابر است؛ می‌توانید یک دور اضافه برگزار کنید.</div>':''}
+    ${btn('🎉 شروع یک بازی دیگر','discard()','orange full')}`;
+}
+function photoPrompt(id){
+  const p=game.players.find(x=>x.id===id),inp=document.createElement('input');
+  inp.type='file';inp.accept='image/*';
+  inp.onchange=()=>{
+    const f=inp.files[0];if(!f)return;
+    const img=new Image(),url=URL.createObjectURL(f);
+    img.onload=()=>{
+      let cv=document.createElement('canvas'),max=360,scale=Math.min(1,max/Math.max(img.width,img.height));
+      cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      p.photo=cv.toDataURL('image/jpeg',.72);
+      if(p.profileId){let pr=getProfile(p.profileId);if(pr){pr.photo=p.photo;persistV4()}}
+      URL.revokeObjectURL(url);save();render();
+    };
+    img.src=url;
+  };
+  inp.click();
+}
+async function cardCanvas(p){
+  await document.fonts.ready;
+  const c=document.createElement('canvas');c.width=900;c.height=1240;const x=c.getContext('2d');
+  const ranked=rankedPlayers(),i=ranked.findIndex(q=>q.id===p.id),isChamp=p.score===ranked[0].score;
+  const {main,sub}=titlePair(p,Math.max(0,i));
+  const grad=x.createLinearGradient(0,0,900,1240);grad.addColorStop(0,'#261064');grad.addColorStop(.42,'#7132b3');grad.addColorStop(1,'#e057ad');
+  x.fillStyle=grad;x.fillRect(0,0,900,1240);
+  const circle=(cx,cy,r,col)=>{x.fillStyle=col;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill()};
+  const box=(xx,yy,w,h,r,fill,stroke)=>{x.beginPath();x.roundRect(xx,yy,w,h,r);x.fillStyle=fill;x.fill();if(stroke){x.strokeStyle=stroke;x.lineWidth=4;x.stroke()}};
+  const txt=(str,cx,cy,size,color,max=780)=>{x.save();x.direction='rtl';x.textAlign='center';x.textBaseline='middle';let z=size;x.font=`900 ${z}px Vazirmatn,Tahoma,sans-serif`;while(x.measureText(String(str)).width>max&&z>15){z-=1;x.font=`900 ${z}px Vazirmatn,Tahoma,sans-serif`}x.fillStyle=color;x.fillText(String(str),cx,cy);x.restore()};
+  for(let k=0;k<32;k++)circle((k*173+31)%900,(k*257+89)%1240,k%3+2,k%2?'#ffe5a8a9':'#ffb7f8a9');
+  x.strokeStyle='#ffdf83';x.lineWidth=9;x.strokeRect(22,22,856,1196);
+  box(48,42,804,105,26,'#7e2ac8','#ffd977');
+  txt('🎭 کارت اختصاصی پانتومیم 🎉',450,96,43,'#fff2c6');
+  circle(450,295,143,'#ffdb79');circle(450,295,134,'#a95be0');
+  if(p.photo){
+    try{const im=new Image();im.src=p.photo;await im.decode();x.save();x.beginPath();x.arc(450,295,125,0,Math.PI*2);x.clip();const sc=Math.max(250/im.width,250/im.height);x.drawImage(im,450-im.width*sc/2,295-im.height*sc/2,im.width*sc,im.height*sc);x.restore()}
+    catch{txt('😎',450,295,116,'#fff')}
+  }else txt('😎',450,295,116,'#fff');
+  if(isChamp)txt('👑',450,167,78,'#ffe8a3');
+  txt(p.name,450,475,55,'#fff',770);
+  box(80,515,740,86,27,'#ffcf65','#fff4c6');txt(main,450,558,38,'#542165',695);
+  txt(sub,450,624,24,'#ffeec2',700);
+  cardStat(p).forEach(([emoji,v,k],n)=>{let col=n%3,row=Math.floor(n/3),xx=63+col*263,yy=656+row*152;box(xx,yy,245,134,23,'#ffffff27','#ffffff78');txt(emoji+' '+v,xx+122,yy+50,40,'#fff',220);txt(k,xx+122,yy+98,22,'#fff3f8',225)});
+  box(65,986,770,180,25,'#fff1df','#ffd476');txt('🎙 گزارش اختصاصی مسابقه',450,1025,30,'#792b7b');
+  const words=commentary(p).split(/\s+/),lines=[];let line='';x.font='800 24px Vazirmatn,Tahoma,sans-serif';
+  for(let w of words){let t=line?line+' '+w:w;if(x.measureText(t).width>680&&line){lines.push(line);line=w}else line=t}
+  if(line)lines.push(line);
+  lines.slice(0,3).forEach((ln,n)=>txt(ln,450,1076+n*30,23,'#572653',700));
+  return c;
+}
+async function exportCard(id){let p=game.players.find(x=>x.id===id),a=document.createElement('a');a.download='pantomime-'+p.name+'.png';a.href=(await cardCanvas(p)).toDataURL('image/png');a.click()}
+async function shareCard(id){
+  let p=game.players.find(x=>x.id===id),c=await cardCanvas(p);
+  c.toBlob(async blob=>{
+    let file=new File([blob],'pantomime-'+p.name+'.png',{type:'image/png'});
+    if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'کارت پانتومیم '+p.name})}catch{}}
+    else{exportCard(id);alert('تصویر کارت ذخیره شد؛ می‌توانید آن را از گالری ارسال کنید.')}
+  },'image/png');
+}
 
-  <script>
-    const WORDS = [
-      { word: "مادرشوهر سلام می‌رساند", cat: "فیلم و سریال" },
-      { word: "آشپزخانه شلوغ", cat: "شغل و روزمره" },
-      { word: "مشت نمونه خروار است", cat: "ضرب‌المثل" },
-      { word: "عکاسی در باران", cat: "شغل و روزمره" },
-      { word: "قطار سریع‌السیر", cat: "فیلم و سریال" },
-      { word: "از این ستون به آن ستون فرج است", cat: "ضرب‌المثل" }
-    ];
+function profilesPage(){
+  let cards=activeProfiles().map(p=>{let s=profileStats(p.id);return `<button class="option purple" onclick="showProfile('${p.id}')"><span><strong>${esc(p.name)}</strong><small>${s.matches} مسابقه • ${s.wins} قهرمانی • ${s.guesses} حدس صحیح</small></span><span class="emoji">${p.photo?'📸':'😎'}</span></button>`}).join('');
+  el.innerHTML=header('👥 بازیکنان دورهمی','آمار فقط از مسابقاتی که بازیکن در آن حضور داشته محاسبه می‌شود.')+
+    `<div class="panel"><div class="field"><label>نام باشگاه</label><input id="clubName" maxlength="45" value="${esc(v4.club)}"></div>${btn('ذخیره نام باشگاه','renameClub()','alt full')}</div>`+
+    cards+
+    `<div class="panel"><div class="field"><label>بازیکن جدید</label><input id="profileName" maxlength="28" placeholder="نام بازیکن"></div>${btn('➕ افزودن پروفایل','addProfile()','green full')}</div>`;
+}
+function renameClub(){v4.club=document.getElementById('clubName').value.trim()||'باشگاه دورهمی';persistV4();render()}
+function addProfile(){let name=document.getElementById('profileName').value.trim();if(!name)return;if(v4.profiles.some(p=>p.name===name))return alert('این نام قبلاً ثبت شده است.');getOrCreateProfile(name);render()}
+function showProfile(id){if(!getProfile(id))return;window.currentProfileId=id;page='profile';render()}
+function profilePage(){
+  let p=getProfile(window.currentProfileId);if(!p){page='profiles';return render()}
+  let s=profileStats(p.id);
+  el.innerHTML=`<div class="hero"><div class="logo">${p.photo?`<img src="${p.photo}" style="width:110px;height:110px;object-fit:cover;border-radius:50%">`:'👑'}</div><h1>${esc(p.name)}</h1><p>${esc(v4.club)}</p></div>
+    <div class="panel"><div class="grid3">${[['مسابقه',s.matches],['قهرمانی',s.wins],['حدس صحیح',s.guesses],['اجرای موفق',s.success],['موفقیت اجرا',s.rate===null?'—':s.rate+'٪'],['سریع‌ترین حدس',s.fast===null?'—':s.fast+' ث']].map(([k,v])=>`<div class="stat"><b>${v}</b><small>${k}</small></div>`).join('')}</div>
+    <p>تلاش اول: ${s.first} • تلاش دوم: ${s.second} • رکورد امتیاز: ${s.best??'—'}</p>${btn('📸 تغییر عکس پروفایل',`profilePhoto('${p.id}')`,'alt full')}</div>
+    <div class="panel"><h3>تاریخچه مسابقات</h3>${historyFor(p.id).slice().reverse().map(({match:m,player:x})=>`<div class="category"><span>${new Date(m.completedAt).toLocaleDateString('fa-IR')}</span><b>${x.score} امتیاز</b></div>`).join('')||'<p>هنوز مسابقه‌ای ثبت نشده است.</p>'}</div>
+    ${btn('بازگشت به باشگاه','page="profiles";render()','alt full')}`;
+}
+function profilePhoto(id){
+  let input=document.createElement('input');input.type='file';input.accept='image/*';
+  input.onchange=()=>{
+    let f=input.files?.[0];if(!f)return;
+    let img=new Image(),url=URL.createObjectURL(f);
+    img.onload=()=>{
+      let c=document.createElement('canvas'),scale=Math.min(1,320/Math.max(img.width,img.height));
+      c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      let p=getProfile(id);p.photo=c.toDataURL('image/jpeg',.65);
+      if(game)game.players.filter(x=>x.profileId===id).forEach(x=>x.photo=p.photo);
+      persistV4();if(game)saveGameV4();URL.revokeObjectURL(url);render();
+    };
+    img.src=url;
+  };
+  input.click();
+}
 
-    let current = null;
-    let timeLeft = 60;
-    let interval = null;
-    let scores = { A: 0, B: 0 };
-    let activeTeam = "A";
-
-    const el = id => document.getElementById(id);
-
-    function drawWord() {
-      const cat = el("categorySelect").value;
-      const pool = cat === "all" ? WORDS : WORDS.filter(w => w.cat === cat);
-      current = pool[Math.floor(Math.random() * pool.length)] || WORDS[0];
-      el("currentWord").textContent = current.word;
-      el("currentCat").textContent = current.cat;
-    }
-
-    function renderTimer() {
-      const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
-      const s = String(timeLeft % 60).padStart(2, "0");
-      el("timer").textContent = `${m}:${s}`;
-    }
-
-    function toggleTimer() {
-      if (interval) {
-        clearInterval(interval);
-        interval = null;
-        el("toggleTimer").textContent = "ادامه تایمر";
-        return;
+function bankPage(){
+  el.innerHTML=`${header('📚 بانک کلمات من','کلمات شخصی در همین مرورگر ذخیره می‌شوند و در هر دو حالت بازی استفاده خواهند شد.')}
+    <div class="panel">
+      <div class="field"><label>کلمه یا عبارت جدید</label><input id="newWord" maxlength="90" placeholder="مثلاً: قوز بالاقوز"></div>
+      <div class="field"><label>دسته‌بندی</label><select id="newCat">${CATS.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
+      <div class="field"><label>سطح سختی</label><select id="newLevel"><option>متوسط</option><option>سخت</option></select></div>
+      ${btn('➕ افزودن به بانک','addWord()','green full')}
+    </div>
+    <div class="panel">
+      <div class="row"><h3>کلمات شخصی (${custom.length})</h3>${btn('خروجی JSON','exportWords()','alt sm')}</div>
+      ${custom.length?custom.map(w=>`<div class="category"><div><strong>${esc(w.word)}</strong><br><span class="tiny">${esc(w.cat)} • ${w.level}</span></div>${btn('حذف',`removeWord('${w.id}')`,'red sm')}</div>`).join(''):'<p>هنوز کلمه‌ای اضافه نشده است.</p>'}
+      <label class="btn alt sm" style="display:block;text-align:center;margin-top:10px">📥 واردکردن بانک شخصی<input type="file" accept=".json,application/json" style="display:none" onchange="importWords(this)"></label>
+    </div>
+    <div class="panel">
+      <h3>🗃️ مدیریت بانک اصلی (جدا شده در words.json)</h3>
+      <p>بانک فعلی: ${BANK.length} عبارت (یکتا). می‌توانید فایل JSON جدید را جایگزین یا اضافه کنید.</p>
+      <div class="grid2">
+        <label class="btn green sm" style="text-align:center">🔄 جایگزینی بانک اصلی<input type="file" accept=".json,application/json" style="display:none" onchange="loadBaseBank(this,'replace')"></label>
+        <label class="btn alt sm" style="text-align:center">➕ افزودن فایل به بانک<input type="file" accept=".json,application/json" style="display:none" onchange="loadBaseBank(this,'merge')"></label>
+      </div>
+      <div class="grid2" style="margin-top:10px">${btn('📤 خروجی کل بانک','exportFullBank()','alt sm')}${btn('↩ بازگشت به بانک اولیه','resetBaseBank()','red sm')}</div>
+    </div>`;
+}
+function cleanBankFile(arr){
+  if(arr&&typeof arr==='object'&&!Array.isArray(arr)&&Array.isArray(arr.words))arr=arr.words;
+  if(!Array.isArray(arr))throw Error('ساختار فایل باید آرایه کلمات یا شیء دارای words باشد.');
+  const out=dedupeBank(arr);
+  if(!out.length)throw Error('هیچ کلمه معتبری در فایل پیدا نشد.');
+  return out;
+}
+function loadBaseBank(input,mode){
+  let f=input.files?.[0];if(!f)return;
+  let reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      let incoming=cleanBankFile(JSON.parse(reader.result));
+      if(mode==='replace'&&!confirm(`بانک فعلی با ${incoming.length} عبارت جایگزین شود؟ کلمات شخصی محفوظ می‌مانند.`))return;
+      let updated=mode==='replace'?incoming:cleanBankFile([...BANK,...incoming]);
+      localStorage.setItem('pant_base_bank_v3',JSON.stringify(updated));BANK=updated;
+      alert('بانک با موفقیت به‌روزرسانی شد. تعداد کلمات اصلی: '+BANK.length);render();
+    }catch(e){alert('فایل وارد نشد: '+e.message)}
+  };
+  reader.readAsText(f,'UTF-8');
+}
+function exportFullBank(){
+  let data=JSON.stringify({schema:'pantomime-words-v1',words:[...BANK,...custom]},null,2);
+  let b=new Blob([data],{type:'application/json;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='words.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function resetBaseBank(){if(!confirm('بانک اصلی به نسخه اولیه برگردد؟'))return;localStorage.removeItem('pant_base_bank_v3');BANK=[...DEFAULT_BANK];render()}
+function addWord(){
+  let word=document.getElementById('newWord').value.trim().replace(/\s+/g,' '),cat=document.getElementById('newCat').value,level=document.getElementById('newLevel').value;
+  if(!word)return alert('کلمه را وارد کنید.');
+  if(allWords().some(w=>w.word.toLowerCase()===word.toLowerCase()&&w.cat===cat&&w.level===level))return alert('این کلمه در همین دسته و سطح وجود دارد.');
+  custom.push({id:'CUSTOM-'+Date.now(),cat,level,word});persistCustom();render();
+}
+function removeWord(id){if(confirm('این کلمه حذف شود؟')){custom=custom.filter(w=>w.id!==id);persistCustom();render()}}
+function exportWords(){let b=new Blob([JSON.stringify(custom,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-pantomime-words.json';a.click();URL.revokeObjectURL(a.href)}
+function importWords(input){
+  let f=input.files[0];if(!f)return;
+  let r=new FileReader();
+  r.onload=()=>{
+    try{
+      let arr=JSON.parse(r.result);if(!Array.isArray(arr))throw 0;
+      let added=0;
+      for(let w of arr){
+        if(typeof w.word!=='string'||!CATS.includes(canonicalCat(w.cat))||!['متوسط','سخت'].includes(w.level))continue;
+        let word=w.word.trim().slice(0,90);
+        if(!word||[...BANK,...custom].some(x=>x.word===word&&x.cat===canonicalCat(w.cat)&&x.level===w.level))continue;
+        custom.push({id:'CUSTOM-'+Date.now()+'-'+added,word,cat:canonicalCat(w.cat),level:w.level});added++;
       }
-      el("toggleTimer").textContent = "توقف";
-      interval = setInterval(() => {
-        if (timeLeft > 0) {
-          timeLeft--;
-          renderTimer();
-        } else {
-          clearInterval(interval);
-          interval = null;
-          activeTeam = activeTeam === "A" ? "B" : "A";
-          timeLeft = 60;
-          renderTimer();
-          el("toggleTimer").textContent = "شروع تایمر";
-        }
-      }, 1000);
-    }
+      persistCustom();alert(added+' کلمه وارد شد.');render();
+    }catch{alert('فایل JSON معتبر نیست.')}
+  };
+  r.readAsText(f);
+}
 
-    el("nextWord").onclick = drawWord;
-    el("skipBtn").onclick = drawWord;
-    el("toggleTimer").onclick = toggleTimer;
+function exportBackup(){
+  let blob=new Blob([JSON.stringify({schema:'pantomime-v4',v4,game,custom},null,2)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='pantomime-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function importBackup(input){
+  let f=input.files?.[0];if(!f)return;
+  let r=new FileReader();
+  r.onload=()=>{
+    try{
+      let d=JSON.parse(r.result);
+      if(d.schema!=='pantomime-v4'||!d.v4||!Array.isArray(d.v4.profiles)||!Array.isArray(d.v4.matches))throw Error('قالب ناشناخته');
+      if(!confirm('اطلاعات فعلی جایگزین شوند؟'))return;
+      v4=d.v4;game=d.game||null;custom=d.custom||[];
+      localStorage.setItem(V4_KEY,JSON.stringify(v4));
+      localStorage.setItem('pant_game',JSON.stringify(game));
+      localStorage.setItem('pant_custom',JSON.stringify(custom));
+      writeChain=writeChain.then(()=>dbPut('state',v4)).then(()=>dbPut('game',game));
+      page='home';render();alert('پشتیبان بازیابی شد.');
+    }catch(e){alert('فایل پشتیبان معتبر نیست: '+e.message)}
+  };
+  r.readAsText(f);
+}
+function cloudPageRender(){
+  el.innerHTML=header('☁️ ذخیره اینترنتی','بازی همیشه ابتدا روی گوشی ذخیره می‌شود.')+
+    `<div class="panel"><h3>پشتیبان‌گیری دستی</h3>${btn('📥 خروجی کامل JSON','exportBackup()','alt full')}<br><br>
+    <label class="btn alt full" style="display:block;text-align:center">📤 واردکردن پشتیبان<input type="file" accept=".json" style="display:none" onchange="importBackup(this)"></label></div>
+    ${btn('بازگشت','page="home";render()','full')}`;
+}
+function drivePageRender(){
+  el.innerHTML=header('📁 پشتیبان‌گیری و انتقال','بازی حتی بدون اینترنت روی همین گوشی ذخیره می‌شود.')+
+    `<div class="panel"><h3>پشتیبان محلی</h3><p>برای انتقال پروفایل‌ها، عکس‌ها، تاریخچه مسابقات و کلمات شخصی به گوشی دیگر، از فایل JSON استفاده کنید.</p>
+    ${btn('💾 دریافت فایل پشتیبان','exportBackup()','green full')}
+    <label class="btn alt full" style="display:block;text-align:center;margin-top:10px">📥 بازیابی از فایل<input type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)"></label></div>
+    ${btn('بازگشت','page="home";render()','full')}`;
+}
 
-    el("correctBtn").onclick = () => {
-      scores[activeTeam]++;
-      el("scoreA").textContent = scores.A;
-      el("scoreB").textContent = scores.B;
-      activeTeam = activeTeam === "A" ? "B" : "A";
-      drawWord();
-    };
-
-    el("resetGame").onclick = () => {
-      clearInterval(interval);
-      interval = null;
-      timeLeft = 60;
-      scores = { A: 0, B: 0 };
-      activeTeam = "A";
-      el("scoreA").textContent = "0";
-      el("scoreB").textContent = "0";
-      el("toggleTimer").textContent = "شروع تایمر";
-      el("currentWord").textContent = "برای شروع «کلمه بعد» را بزنید";
-      el("currentCat").textContent = "آماده";
-      renderTimer();
-    };
-
-    const setDrawer = open => {
-      el("drawer").classList.toggle("open", open);
-      el("backdrop").classList.toggle("open", open);
-    };
-
-    el("openDrawer").onclick = () => setDrawer(true);
-    el("closeDrawer").onclick = () => setDrawer(false);
-    el("backdrop").onclick = () => setDrawer(false);
-
-    el("wordList").innerHTML = WORDS.map(w =>
-      `<div class="word-row"><span>${w.word}</span><small style="color:var(--muted)">${w.cat}</small></div>`
-    ).join("");
-  </script>
+openDB().then(async()=>{
+  let x=await dbGet('state');if(x&&x.updatedAt>v4.updatedAt){v4=x;localStorage.setItem(V4_KEY,JSON.stringify(v4))}
+  let g=await dbGet('game');if(g&&!game){game=g;localStorage.setItem('pant_game',JSON.stringify(g));page='resume'}
+  render();
+});
+loadExternalWords();
+render();
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(console.warn);
+</script>
 </body>
 </html>
